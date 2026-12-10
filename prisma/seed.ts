@@ -19,7 +19,7 @@ async function main() {
   const queenPdf =
     "private:another-one-bites-the-dust-queen-drum-transcription.pdf";
   const queenCover =
-    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796918170/Another_One_Bites_the_Dust_m8upir.png";
+    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796919639/Another_One_Bites_the_Dust_Isaac_Odiana_qqwfpr.png";
 
   await prisma.product.upsert({
     where: { slug: "another-one-bites-the-dust-queen-drum-transcription" },
