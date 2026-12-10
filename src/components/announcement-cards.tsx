@@ -9,6 +9,7 @@ import {
   Megaphone,
   Mic2,
 } from "lucide-react";
+import { MixtapeCoverSlider } from "@/components/mixtape-cover-slider";
 import { StudioPreviewModal } from "@/components/studio-preview-modal";
 import { useLocale } from "@/components/locale-provider";
 import { useLocalized } from "@/components/localized";
@@ -111,14 +112,12 @@ export function HomeAnnouncementCard({
           className,
         )}
       >
-        <Image
-          src={item.image}
-          alt={t(item.title)}
-          fill
-          className="object-cover transition duration-700 group-hover:scale-105"
+        <MixtapeCoverSlider
           sizes="(max-width: 768px) 100vw, 33vw"
+          showLabel={false}
+          intervalMs={4800}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/15" />
         <div className="absolute right-5 top-5 flex h-16 w-16 items-center justify-center rounded-full border border-amber/40 bg-ink/50 backdrop-blur-sm">
           <Disc3
             className="h-7 w-7 text-amber-bright transition duration-700 group-hover:rotate-90"
@@ -280,14 +279,11 @@ export function AnnouncementArchiveCard({
           <article className="overflow-hidden border border-line bg-ink transition hover:border-amber/35">
             <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
               <div className="relative min-h-[320px] lg:min-h-[480px]">
-                <Image
-                  src={item.image}
-                  alt={t(item.title)}
-                  fill
-                  className="object-cover"
+                <MixtapeCoverSlider
                   sizes="(max-width: 1024px) 100vw, 55vw"
+                  intervalMs={5000}
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/40" />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/35" />
                 <div className="absolute bottom-6 left-6 flex h-20 w-20 items-center justify-center rounded-full border border-amber/45 bg-ink/60 backdrop-blur-md">
                   <Disc3 className="h-9 w-9 text-amber-bright" strokeWidth={1.3} />
                 </div>

@@ -14,6 +14,7 @@ import type {
   MusicWorkContent,
   SiteSettings,
 } from "@/lib/cms/types";
+import { mixtapeArt } from "@/lib/media";
 
 export const CMS_KEYS = {
   homepage: "homepage",
@@ -85,9 +86,25 @@ export async function getHomepageContent(): Promise<HomepageBundle> {
         ...defaultHomepage.studioFeed.body,
         ...(value.studioFeed?.body || {}),
       },
-      items: value.studioFeed?.items?.length
-        ? value.studioFeed.items
-        : defaultHomepage.studioFeed.items,
+      items: (() => {
+        const raw = value.studioFeed?.items?.length
+          ? value.studioFeed.items
+          : defaultHomepage.studioFeed.items;
+        const withoutNardis = raw.filter((item) => {
+          const title = `${item.title?.en ?? ""} ${item.id ?? ""}`.toLowerCase();
+          return !title.includes("nardis") && item.id !== "reel-nardis";
+        });
+        const hasListeningParty = withoutNardis.some(
+          (item) =>
+            item.id === "reel-listening-party" ||
+            `${item.title?.en ?? ""}`.toLowerCase().includes("listening party"),
+        );
+        if (hasListeningParty) return withoutNardis;
+        const listening = defaultHomepage.studioFeed.items.find(
+          (item) => item.id === "reel-listening-party",
+        );
+        return listening ? [...withoutNardis, listening] : withoutNardis;
+      })(),
     },
     faq: {
       ...defaultHomepage.faq,
@@ -226,6 +243,23 @@ export async function getAnnouncementsContent(): Promise<AnnouncementsBundle> {
     where: { key: CMS_KEYS.announcements },
   });
   const value = asObject(row?.value, defaultAnnouncements);
+  const items = (value.items?.length ? value.items : defaultAnnouncements.items).map(
+    (item) => {
+      if (item.kind !== "mixtape") return item;
+      const title = `${item.title?.en ?? ""} ${item.title?.fr ?? ""}`.toUpperCase();
+      if (!title.includes("FOREVER") && !title.includes("SHAKARA")) return item;
+      // Never show REBORN sleeve art on the Forever is now mixtape card.
+      if (
+        !item.image ||
+        item.image.includes("REBORN") ||
+        item.image.includes("reborn") ||
+        item.image.includes("dajpllbyu")
+      ) {
+        return { ...item, image: mixtapeArt.front };
+      }
+      return item;
+    },
+  );
   return {
     ...defaultAnnouncements,
     ...value,
@@ -241,7 +275,7 @@ export async function getAnnouncementsContent(): Promise<AnnouncementsBundle> {
       ...defaultAnnouncements.body,
       ...(value.body || {}),
     },
-    items: value.items?.length ? value.items : defaultAnnouncements.items,
+    items,
   };
 }
 

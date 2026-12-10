@@ -10,6 +10,8 @@ const en = {
     tutoring: "Tutoring",
     studio: "Studio",
     announcements: "Announcements",
+    about: "About",
+    concerts: "Concerts",
     cart: "Cart",
     book: "Book",
     bookSession: "Book a session",
@@ -18,7 +20,7 @@ const en = {
     menu: "Menu",
   },
   footer: {
-    tagline: "Beats · Jazz · Studio",
+    tagline: "Artist · Drummer · Composer · Producer · Educator",
   },
   language: "Language",
   chat: "Chat on WhatsApp",
@@ -72,8 +74,10 @@ const en = {
     books: {
       eyebrow: "Bookstore",
       title: "Words on the page.",
-      description: "Physical editions and digital reads from the catalogue.",
-      empty: "No books published yet.",
+      description:
+        "Physical editions and digital reads — pay securely on this site with Stripe.",
+      empty:
+        "No books published yet. Add a title in admin → Products, then guests pay with Stripe here.",
     },
     shop: {
       eyebrow: "Merchandise",
@@ -377,6 +381,8 @@ const fr = {
     tutoring: "Tutorat",
     studio: "Studio",
     announcements: "Annonces",
+    about: "À propos",
+    concerts: "Concerts",
     cart: "Panier",
     book: "Réserver",
     bookSession: "Réserver une session",
@@ -385,7 +391,7 @@ const fr = {
     menu: "Menu",
   },
   footer: {
-    tagline: "Beats · Jazz · Studio",
+    tagline: "Artiste · Batteur · Compositeur · Producteur · Éducateur",
   },
   language: "Langue",
   chat: "Discuter sur WhatsApp",
@@ -439,8 +445,10 @@ const fr = {
     books: {
       eyebrow: "Librairie",
       title: "Des mots sur la page.",
-      description: "Éditions physiques et lectures numériques du catalogue.",
-      empty: "Aucun livre publié pour le moment.",
+      description:
+        "Éditions physiques et lectures numériques — paiement sécurisé Stripe sur le site.",
+      empty:
+        "Aucun livre publié. Ajoutez un titre dans admin → Produits ; le paiement Stripe est prêt.",
     },
     shop: {
       eyebrow: "Merchandising",

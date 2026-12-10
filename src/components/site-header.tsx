@@ -64,7 +64,9 @@ export function SiteHeader({ adminOffset = false }: { adminOffset?: boolean }) {
   }, []);
 
   const links = [
+    { href: "/about", label: t.nav.about },
     { href: "/music", label: t.nav.music },
+    { href: "/concerts", label: t.nav.concerts },
     { href: "/books", label: t.nav.books },
     { href: "/podcast", label: t.nav.podcast },
     { href: "/shop", label: t.nav.shop },

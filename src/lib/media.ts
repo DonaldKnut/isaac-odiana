@@ -6,12 +6,53 @@ export const brandMonogram =
 
 export const socialLinks = {
   instagram: "https://www.instagram.com/isaac_odiana/",
+  youtube: "https://www.youtube.com/@isaac_odiana",
+  spotify: "https://open.spotify.com/artist/7I7TclgEAZ76OSnj9todhF",
+  agendjazz: "https://agendjazz.fr/concerts-artiste/isaac-odiana/",
+  jazzucrist: "https://www.jazzucrist.com/artist/isaac-odiana",
+  lylo: "https://lylo.fr/artiste/isaac-odiana-batterie",
   drumSession1:
     "https://www.instagram.com/reel/DWPDz0iCE_H/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
   session2:
     "https://www.instagram.com/reel/DZZ6ynoofrg/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
   session3:
     "https://www.instagram.com/reel/DSSoMDlCINe/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+} as const;
+
+/** External entity URLs for Person / Organization sameAs (Knowledge Graph). */
+export const socialProfiles = [
+  socialLinks.instagram,
+  socialLinks.youtube,
+  socialLinks.spotify,
+  socialLinks.agendjazz,
+  socialLinks.jazzucrist,
+  socialLinks.lylo,
+] as const;
+
+/** Upcoming mixtape sleeve — front / back. */
+export const mixtapeArt = {
+  front:
+    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796866967/fin_g9rytz.jpg",
+  back:
+    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796866967/fnow_tljrfn.jpg",
+} as const;
+
+export const mixtapeCoverSlides = [mixtapeArt.front, mixtapeArt.back] as const;
+
+/** Official portrait set (2026). */
+export const isaacPortraits = {
+  about:
+    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796866967/isaaas_s81dbx.jpg",
+  stage:
+    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796866967/isaac_harn2q.jpg",
+  session:
+    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796866967/isak_lp8nmo.jpg",
+  studio:
+    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796866967/isaack_w06seq.jpg",
+  france:
+    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796866967/france_uretlk.jpg",
+  closeup:
+    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796866967/__hfcndu.jpg",
 } as const;
 
 export const isaacMedia = {
@@ -36,6 +77,7 @@ export const isaacMedia = {
   images: {
     valencePortrait:
       "https://res.cloudinary.com/dajpllbyu/image/upload/v1795788185/Nothing_beats_Nature_._Thank_you_people_of_Valence_%EF%B8%8F._nature_life_travel_musician_jod7fj.jpg",
+    /** Kept for REBORN / archive contexts — not used for SHAKARA. */
     reborn1:
       "https://res.cloudinary.com/dajpllbyu/image/upload/v1795788182/REBORN_disponible_now_sur_toutes_les_plateformes_de_t%C3%A9l%C3%A9chargement_%EF%B8%8FMerci_%C3%A0_toute_l_%C3%A9quipe_1_flujeg.jpg",
     reborn2:
@@ -44,6 +86,7 @@ export const isaacMedia = {
       "https://res.cloudinary.com/dajpllbyu/image/upload/v1795788181/REBORN_disponible_now_sur_toutes_les_plateformes_de_t%C3%A9l%C3%A9chargement_%EF%B8%8FMerci_%C3%A0_toute_l_%C3%A9quipe_3_iyi9mh.jpg",
     reborn4:
       "https://res.cloudinary.com/dajpllbyu/image/upload/v1795788181/REBORN_disponible_now_sur_toutes_les_plateformes_de_t%C3%A9l%C3%A9chargement_%EF%B8%8FMerci_%C3%A0_toute_l_%C3%A9quipe_4_dqnhxr.jpg",
+    ...isaacPortraits,
   },
 } as const;
 
@@ -63,24 +106,33 @@ export const demoSamples = {
     "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
 } as const;
 
+/**
+ * Site-wide media map — new portraits lead; archival stills stay available.
+ */
 export const studioMedia = {
   logo: brandLogo,
   monogram: brandMonogram,
-  jazzStage: isaacMedia.images.reborn1,
+  jazzStage: isaacPortraits.stage,
   vinyl: isaacMedia.images.reborn4,
-  studio: isaacMedia.images.reborn2,
-  headphones:
-    "https://images.unsplash.com/photo-1483412033650-1015dcb7a1fb?auto=format&fit=crop&w=1600&q=80",
-  writing:
-    "https://images.unsplash.com/photo-1456513080867-f4b11be855b0?auto=format&fit=crop&w=1600&q=80",
-  mentorship: isaacMedia.images.reborn3,
-  nightCity: isaacMedia.images.reborn1,
-  mic:
-    "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1600&q=80",
+  studio: isaacPortraits.studio,
+  headphones: isaacPortraits.closeup,
+  writing: isaacPortraits.session,
+  mentorship: isaacPortraits.france,
+  nightCity: isaacPortraits.stage,
+  mic: isaacPortraits.closeup,
   piano: isaacMedia.images.reborn2,
-  drums: isaacMedia.images.reborn3,
-  portrait: isaacMedia.images.valencePortrait,
-  gift: isaacMedia.images.reborn4,
+  drums: isaacPortraits.session,
+  portrait: isaacPortraits.about,
+  gift: isaacPortraits.france,
+  gallery: [
+    isaacPortraits.about,
+    isaacPortraits.stage,
+    isaacPortraits.session,
+    isaacPortraits.studio,
+    isaacPortraits.france,
+    isaacPortraits.closeup,
+    isaacMedia.images.valencePortrait,
+  ],
 };
 
 export const sessionCovers: Record<string, string> = {

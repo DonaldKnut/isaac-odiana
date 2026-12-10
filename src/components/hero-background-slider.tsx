@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { isaacMedia } from "@/lib/media";
+import { isaacMedia, mixtapeArt } from "@/lib/media";
 
 type Slide =
   | { id: string; kind: "video"; src: string; poster: string; label: string }
@@ -10,32 +10,43 @@ type Slide =
 
 const slides: Slide[] = [
   {
+    id: "shakara-front",
+    kind: "image",
+    src: mixtapeArt.front,
+    label: "Forever is now · Front",
+  },
+  {
+    id: "shakara-back",
+    kind: "image",
+    src: mixtapeArt.back,
+    label: "Forever is now · Back",
+  },
+  {
     id: "joy-spring",
     kind: "video",
     src: isaacMedia.videos.joySpring,
-    poster: isaacMedia.images.reborn1,
+    poster: isaacMedia.images.stage,
     label: "Joy Spring · Afro-jazz",
   },
   {
     id: "residency",
     kind: "video",
     src: isaacMedia.videos.residency,
-    poster: isaacMedia.images.reborn2,
+    poster: isaacMedia.images.france,
     label: "Blackmany Trio · Residency",
   },
   {
     id: "shakara-ep",
     kind: "video",
     src: isaacMedia.videos.shakaraEp,
-    poster: isaacMedia.images.reborn4,
-    label: "Shakara Don End · EP",
+    poster: mixtapeArt.front,
+    label: "Forever is now · Listening party",
   },
   {
-    id: "soundcheck",
-    kind: "video",
-    src: isaacMedia.videos.soundcheck,
-    poster: isaacMedia.images.reborn3,
-    label: "Psalm 122 · Soundcheck",
+    id: "portrait",
+    kind: "image",
+    src: isaacMedia.images.about,
+    label: "Isaac Odiana · Portrait",
   },
   {
     id: "valence",

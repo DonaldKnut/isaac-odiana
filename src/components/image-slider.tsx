@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 export function ImageSlider({
@@ -10,6 +10,8 @@ export function ImageSlider({
   className = "aspect-[3/4]",
   sizes = "(max-width: 768px) 100vw, 40vw",
   showDots = true,
+  autoPlayMs,
+  objectFit = "cover",
   onMediaClick,
 }: {
   images: string[];
@@ -17,10 +19,21 @@ export function ImageSlider({
   className?: string;
   sizes?: string;
   showDots?: boolean;
+  /** When set, advances automatically (ms). */
+  autoPlayMs?: number;
+  objectFit?: "cover" | "contain";
   onMediaClick?: () => void;
 }) {
   const [index, setIndex] = useState(0);
   const safeImages = images.length > 0 ? images : [];
+
+  useEffect(() => {
+    if (!autoPlayMs || safeImages.length < 2) return;
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % safeImages.length);
+    }, autoPlayMs);
+    return () => window.clearInterval(timer);
+  }, [autoPlayMs, safeImages.length]);
 
   if (safeImages.length === 0) {
     return (
@@ -35,6 +48,9 @@ export function ImageSlider({
   const go = (next: number) => {
     setIndex((current) => (current + next + safeImages.length) % safeImages.length);
   };
+
+  const fitClass =
+    objectFit === "contain" ? "object-contain" : "object-cover object-center";
 
   return (
     <div className={`group relative overflow-hidden bg-ink-soft ${className}`}>
@@ -58,7 +74,7 @@ export function ImageSlider({
                 src={safeImages[index]!}
                 alt={`${alt} ${index + 1}`}
                 fill
-                className="object-cover"
+                className={fitClass}
                 sizes={sizes}
               />
             </button>
@@ -67,7 +83,7 @@ export function ImageSlider({
               src={safeImages[index]!}
               alt={`${alt} ${index + 1}`}
               fill
-              className="object-cover"
+              className={fitClass}
               sizes={sizes}
             />
           )}

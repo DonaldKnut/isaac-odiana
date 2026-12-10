@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { isaacMedia } from "@/lib/media";
+import { isaacMedia, mixtapeArt } from "@/lib/media";
 
 type Slide =
   | { id: string; kind: "video"; src: string; poster: string }
@@ -10,21 +10,36 @@ type Slide =
 
 const slides: Slide[] = [
   {
+    id: "shakara-front",
+    kind: "image",
+    src: mixtapeArt.front,
+  },
+  {
+    id: "shakara-back",
+    kind: "image",
+    src: mixtapeArt.back,
+  },
+  {
     id: "nardis",
     kind: "video",
     src: isaacMedia.videos.nardis,
-    poster: isaacMedia.images.reborn1,
+    poster: isaacMedia.images.stage,
   },
   {
-    id: "valence-portrait",
+    id: "about-portrait",
     kind: "image",
-    src: isaacMedia.images.valencePortrait,
+    src: isaacMedia.images.about,
   },
   {
     id: "joy-spring",
     kind: "video",
     src: isaacMedia.videos.joySpring,
-    poster: isaacMedia.images.reborn2,
+    poster: isaacMedia.images.france,
+  },
+  {
+    id: "valence-portrait",
+    kind: "image",
+    src: isaacMedia.images.valencePortrait,
   },
   {
     id: "reborn-art",

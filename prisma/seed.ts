@@ -3,41 +3,30 @@ import { addDays, atHour } from "../src/lib/date";
 
 const prisma = new PrismaClient();
 
+const DEFAULT_BOOK_SLUGS = ["letters-from-the-studio", "night-rehearsals"];
+
 async function main() {
+  // Remove seeded placeholder books — books are published from admin + paid via Stripe.
+  await prisma.orderItem.deleteMany({
+    where: {
+      product: {
+        OR: [
+          { slug: { in: DEFAULT_BOOK_SLUGS } },
+          { type: { in: [ProductType.BOOK_PHYSICAL, ProductType.BOOK_DIGITAL] } },
+        ],
+      },
+    },
+  });
+  await prisma.product.deleteMany({
+    where: {
+      OR: [
+        { slug: { in: DEFAULT_BOOK_SLUGS } },
+        { type: { in: [ProductType.BOOK_PHYSICAL, ProductType.BOOK_DIGITAL] } },
+      ],
+    },
+  });
+
   const products = [
-    {
-      slug: "letters-from-the-studio",
-      title: "Letters from the Studio",
-      description:
-        "A collection of essays on craft, discipline and the quiet work behind public art.",
-      type: ProductType.BOOK_PHYSICAL,
-      priceCents: 2400,
-      coverUrl:
-        "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1200&q=80",
-      images: [
-        "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=1200&q=80",
-      ],
-      stock: 40,
-      published: true,
-    },
-    {
-      slug: "night-rehearsals",
-      title: "Night Rehearsals",
-      description:
-        "Digital edition — intimate notes from late sessions, written for working creatives.",
-      type: ProductType.BOOK_DIGITAL,
-      priceCents: 1200,
-      coverUrl:
-        "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80",
-      images: [
-        "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1456513080867-f4b11be855b0?auto=format&fit=crop&w=1200&q=80",
-      ],
-      digitalUrl: "https://example.com/downloads/night-rehearsals.pdf",
-      published: true,
-    },
     {
       slug: "studio-tote",
       title: "Studio Tote",
@@ -195,7 +184,7 @@ async function main() {
     },
   });
 
-  console.log("Seed complete with multi-image products + tutoring slots.");
+  console.log("Seed complete — default books removed; merch + tutoring remain.");
 }
 
 main()

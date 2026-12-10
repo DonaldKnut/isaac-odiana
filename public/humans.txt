@@ -1,0 +1,14 @@
+/* TEAM */
+Artist: Isaac Odiana
+Role: Jazz drummer, educator, multidisciplinary artist
+Origin: Nigeria
+Based: Paris, France
+Site: https://www.isaacodiana.com
+Contact: via WhatsApp on the official site / tutoring booking
+
+/* SITE */
+Standards: HTML5, Schema.org JSON-LD, Open Graph, Twitter Cards
+Languages: English, French
+Doctype: HTML5
+Components: Next.js App Router
+Canonical: https://www.isaacodiana.com

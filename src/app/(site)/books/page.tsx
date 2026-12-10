@@ -6,11 +6,12 @@ import { getPublishedProductCards } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Books",
+  title: "Books | Writing from the Studio",
   description:
-    "Physical editions and digital reads from Isaac Odiana’s studio desk — guest checkout, no account required.",
+    "Books by Isaac Odiana — buy physical and digital editions securely with Stripe on isaacodiana.com.",
   path: "/books",
   image: studioMedia.writing,
+  keywords: ["Isaac Odiana books", "Isaac Odiana livre"],
 });
 
 export default async function BooksPage() {

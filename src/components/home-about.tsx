@@ -4,10 +4,21 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { UserRound } from "lucide-react";
 import { BookCtaModal } from "@/components/book-cta-modal";
-import { CmsEditableImage } from "@/components/cms-editable-image";
+import { ImageSlider } from "@/components/image-slider";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
 import { useLocalized } from "@/components/localized";
 import type { HomeAboutContent } from "@/lib/cms/types";
+import { studioMedia } from "@/lib/media";
+
+function aboutSlides(primary: string) {
+  const pool = [
+    primary,
+    ...studioMedia.gallery,
+    studioMedia.drums,
+    studioMedia.jazzStage,
+  ].filter(Boolean);
+  return [...new Set(pool)];
+}
 
 export function HomeAbout({ content }: { content: HomeAboutContent }) {
   const t = useLocalized();
@@ -15,21 +26,22 @@ export function HomeAbout({ content }: { content: HomeAboutContent }) {
   const opensSession =
     content.ctaHref === "/tutoring" ||
     content.ctaHref.startsWith("/tutoring");
+  const slides = aboutSlides(content.image);
 
   return (
     <section className="relative overflow-hidden border-t border-line bg-ink">
       <div className="mx-auto grid max-w-7xl lg:grid-cols-2">
         <Reveal className="relative min-h-[420px] lg:min-h-full">
-          <CmsEditableImage
-            src={content.image}
-            alt=""
-            fill
-            target={{ kind: "about.image" }}
-            className="object-cover"
+          <ImageSlider
+            images={slides}
+            alt={t(content.eyebrow)}
+            className="absolute inset-0 min-h-[420px] lg:min-h-full"
             sizes="(max-width: 1024px) 100vw, 50vw"
+            autoPlayMs={5200}
+            objectFit="cover"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
-          <div className="pointer-events-none absolute bottom-8 left-8 right-8">
+          <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-ink via-ink/20 to-transparent" />
+          <div className="pointer-events-none absolute bottom-8 left-8 right-8 z-[2]">
             <p className="mt-3 max-w-sm font-display text-3xl text-parchment">
               {t(content.imageCaption)}
             </p>

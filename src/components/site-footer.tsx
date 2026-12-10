@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Megaphone, Share2, type LucideIcon } from "lucide-react";
+import { CalendarDays, Megaphone, Share2, UserRound, type LucideIcon } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { siteNavIcons } from "@/components/illustrations";
 import { useLocale } from "@/components/locale-provider";
@@ -15,7 +15,9 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const localize = useLocalized();
 
   const links: Array<{ href: string; label: string; icon: LucideIcon }> = [
+    { href: "/about", label: t.nav.about, icon: UserRound },
     { href: "/music", label: t.nav.music, icon: siteNavIcons.music },
+    { href: "/concerts", label: t.nav.concerts, icon: CalendarDays },
     { href: "/books", label: t.nav.books, icon: siteNavIcons.books },
     { href: "/podcast", label: t.nav.podcast, icon: siteNavIcons.podcast },
     { href: "/shop", label: t.nav.shop, icon: siteNavIcons.shop },
@@ -58,11 +60,19 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <a
             href={socialLinks.instagram}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer me"
             className="inline-flex items-center gap-2 text-amber-bright transition hover:text-parchment"
           >
             <Share2 className="h-3 w-3" strokeWidth={1.6} />
             Instagram
+          </a>
+          <a
+            href={socialLinks.agendjazz}
+            target="_blank"
+            rel="noopener noreferrer me"
+            className="transition hover:text-parchment"
+          >
+            Agendjazz
           </a>
           <Link
             href="/admin/login"

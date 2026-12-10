@@ -11,10 +11,12 @@ import { ModalShell } from "@/components/modal-shell";
 import { isaacMedia } from "@/lib/media";
 
 const promoSlides = [
+  isaacMedia.images.about,
+  isaacMedia.images.stage,
+  isaacMedia.images.session,
+  isaacMedia.images.france,
   isaacMedia.images.valencePortrait,
-  isaacMedia.images.reborn1,
   isaacMedia.images.reborn2,
-  isaacMedia.images.reborn4,
 ];
 
 export function BookCtaModal({

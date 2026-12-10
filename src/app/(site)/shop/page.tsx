@@ -4,7 +4,16 @@ import { ProductCatalogue } from "@/components/product-catalogue";
 import { studioMedia } from "@/lib/media";
 import { getPublishedProductCards } from "@/lib/products";
 
-export const metadata = { title: "Shop" };
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Shop | Official Merch",
+  description:
+    "Official Isaac Odiana merchandise — limited studio pieces from the Paris jazz drummer’s brand.",
+  path: "/shop",
+  image: studioMedia.gift,
+  keywords: ["Isaac Odiana merch", "Isaac Odiana shop"],
+});
 
 export default async function ShopPage() {
   const merch = await getPublishedProductCards([ProductType.MERCH]);

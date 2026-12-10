@@ -6,11 +6,12 @@ import { prisma } from "@/lib/prisma";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Podcast",
+  title: "Podcast | Jazz Process & Studio Craft",
   description:
-    "Episodes on process, jazz phrasing, beat architecture and studio discipline — streamed from Isaac Odiana’s archive.",
+    "Isaac Odiana podcast — jazz phrasing, beat architecture and studio discipline from a Nigerian drummer based in Paris.",
   path: "/podcast",
   image: studioMedia.mic,
+  keywords: ["Isaac Odiana podcast", "jazz podcast Paris"],
 });
 
 export default async function PodcastPage() {
