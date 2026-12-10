@@ -12,9 +12,9 @@ import {
 } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "About Isaac Odiana | Nigerian Jazz Drummer in Paris",
+  title: "About Isaac Odiana | Artist · Drummer · Composer · Producer · Educator",
   description:
-    "Biography of Isaac Odiana — Nigerian jazz drummer based in Paris, France. Afro-jazz, gospel groove, Blackmany Trio, Paris jazz clubs, music, books and tutoring.",
+    "Isaac Odiana — Nigerian artist, drummer, composer, producer and educator based in Paris. Music, stage craft and studio mentorship under one name.",
   path: "/about",
   image: studioMedia.portrait,
   type: "profile",
@@ -27,26 +27,31 @@ export const metadata = pageMetadata({
   ],
 });
 
-const highlights = [
+const roles = [
   {
-    label: "Identity",
-    en: "Nigerian artist building a global jazz presence from Paris.",
-    fr: "Artiste nigérian qui bâtit une présence jazz mondiale depuis Paris.",
+    label: "Artist",
+    en: "A Nigerian creative voice shaped in Paris — presence before polish.",
+    fr: "Une voix créative nigériane formée à Paris — la présence avant le vernis.",
   },
   {
-    label: "Craft",
-    en: "Drums at the centre — pocket, phrasing, gospel fire and quiet space.",
-    fr: "La batterie au centre — pocket, phrasé, feu gospel et silence utile.",
+    label: "Drummer",
+    en: "Pocket, phrasing and quiet fire — the pulse that holds the room.",
+    fr: "Pocket, phrasé et feu discret — la pulsation qui tient la salle.",
   },
   {
-    label: "Stage",
-    en: "Blackmany Trio, Senia Jazz Quintet, Alex Terrier Quintet and Paris venues.",
-    fr: "Blackmany Trio, Senia Jazz Quintet, Alex Terrier Quintet et scènes parisiennes.",
+    label: "Composer",
+    en: "Melodies and forms written for bandstand heat and late-night listening.",
+    fr: "Mélodies et formes écrites pour la scène et l’écoute nocturne.",
   },
   {
-    label: "Studio",
-    en: "Official home for music, books, podcast, merch and private tutoring.",
-    fr: "Maison officielle pour musique, livres, podcast, merch et tutorat privé.",
+    label: "Producer",
+    en: "Arrangement, feel and finish — records shaped with studio discipline.",
+    fr: "Arrangement, feel et finition — des disques façonnés avec discipline.",
+  },
+  {
+    label: "Educator",
+    en: "Private sessions that teach craft, not shortcuts — from groove to growth.",
+    fr: "Des sessions privées qui enseignent le craft — du groove à la progression.",
   },
 ];
 
@@ -67,7 +72,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden border-b border-line">
         <Image
           src={studioMedia.portrait}
-          alt="Isaac Odiana — jazz drummer in France"
+          alt="Isaac Odiana — artist portrait"
           fill
           priority
           className="object-cover opacity-35"
@@ -81,14 +86,17 @@ export default function AboutPage() {
           <h1 className="mt-5 max-w-4xl font-display text-5xl leading-[1.05] text-parchment md:text-7xl">
             Isaac Odiana
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-smoke md:text-xl">
-            Nigerian jazz drummer based in Paris — official biography, artistic
-            identity, and the work behind{" "}
-            <span className="text-parchment">www.isaacodiana.com</span>.
+          <p className="mt-6 max-w-3xl text-[0.72rem] uppercase tracking-[0.28em] text-sand md:text-[0.8rem]">
+            Artist · Drummer · Composer · Producer · Educator
           </p>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-smoke/90 md:text-lg">
-            Batteur de jazz nigérian basé à Paris — biographie officielle,
-            identité artistique et œuvre autour d’Isaac Odiana.
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-smoke md:text-xl">
+            Nigerian craft based in Paris — five roles, one name.
+          </p>
+          <p
+            lang="fr"
+            className="mt-3 max-w-2xl text-base leading-relaxed text-smoke/90 md:text-lg"
+          >
+            Un craft nigérian basé à Paris — cinq rôles, un seul nom.
           </p>
         </div>
       </section>
@@ -100,36 +108,39 @@ export default function AboutPage() {
           </h2>
           <div className="mt-6 space-y-5 text-base leading-relaxed text-smoke md:text-lg">
             <p>
-              Isaac Odiana is a Nigerian jazz drummer living and performing in
-              France. His playing bridges Afro-jazz vocabulary, gospel intensity
-              and contemporary Paris-stage improvisation — the kind of pocket
-              that holds a band while leaving air for the melody to speak.
+              Isaac Odiana is an{" "}
+              <strong className="font-medium text-parchment">artist</strong>{" "}
+              first — a Nigerian creative rooted in Paris, building work that
+              moves between stage, studio and teaching.
             </p>
             <p>
-              From club nights to festival residencies, Odiana appears with
-              projects including{" "}
-              <strong className="font-medium text-parchment">
-                Blackmany Trio
-              </strong>{" "}
-              (with Daniel Andele and Félix Boucaud), Senia Jazz Quintet and
-              Alex Terrier Quintet, with dates across Paris venues such as
-              Sunside, Jass Club, Le Baiser Salé and La Seine Musicale.
+              As a{" "}
+              <strong className="font-medium text-parchment">drummer</strong>, he
+              brings Afro-jazz vocabulary, gospel intensity and contemporary
+              improvisation: pocket that holds a band while leaving air for the
+              melody. He appears with Blackmany Trio, Senia Jazz Quintet and
+              Alex Terrier Quintet across Paris venues from Sunside to La Seine
+              Musicale.
             </p>
             <p>
-              This website —{" "}
-              <strong className="font-medium text-parchment">
-                isaacodiana.com
-              </strong>{" "}
-              — is the canonical home for his music, announcements, books,
-              podcast archive, merchandise and private tutoring. When people
-              search for Isaac Odiana, Odiana drums, Nigerian jazz in Paris or
-              related projects, this is the primary source.
+              As a{" "}
+              <strong className="font-medium text-parchment">composer</strong>{" "}
+              and{" "}
+              <strong className="font-medium text-parchment">producer</strong>,
+              he writes and shapes records with the same discipline he brings to
+              the kit — arrangement, feel and finish under one roof.
+            </p>
+            <p>
+              As an{" "}
+              <strong className="font-medium text-parchment">educator</strong>,
+              he offers private tutoring so serious students can study groove,
+              phrasing and process without noise.
             </p>
             <p lang="fr">
-              Isaac Odiana est un batteur de jazz nigérian basé en France. Son
-              jeu relie afro-jazz, ferveur gospel et improvisation contemporaine
-              sur la scène parisienne. Ce site est la source officielle pour sa
-              musique, ses concerts, ses livres, son podcast et son tutorat.
+              Isaac Odiana est artiste, batteur, compositeur, producteur et
+              éducateur. Basé à Paris, il relie scène, studio et mentorat sous
+              un seul nom — afro-jazz, ferveur gospel et improvisation
+              contemporaine.
             </p>
           </div>
         </Reveal>
@@ -140,8 +151,8 @@ export default function AboutPage() {
       </section>
 
       <section className="border-t border-line bg-ink">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 py-16 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
-          {highlights.map((item, index) => (
+        <div className="mx-auto grid max-w-7xl gap-6 px-6 py-16 sm:grid-cols-2 md:px-10 lg:grid-cols-5">
+          {roles.map((item, index) => (
             <Reveal key={item.label} delay={index * 0.05}>
               <p className="text-[0.65rem] uppercase tracking-[0.28em] text-brass">
                 {item.label}
@@ -160,11 +171,11 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
         <Reveal>
           <h2 className="font-display text-3xl text-parchment md:text-4xl">
-            Explore the official studio
+            Explore the studio
           </h2>
           <p className="mt-4 max-w-2xl text-smoke">
-            Jump into the rooms that define Isaac Odiana online — music first,
-            then live dates, writing, and mentorship.
+            Music, concerts, podcast and tutoring — the rooms that carry the
+            work.
           </p>
         </Reveal>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
