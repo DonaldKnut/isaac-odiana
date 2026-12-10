@@ -12,7 +12,11 @@ export const metadata = pageMetadata({
 });
 
 type PageProps = {
-  searchParams: Promise<{ success?: string; cancelled?: string }>;
+  searchParams: Promise<{
+    success?: string;
+    cancelled?: string;
+    order?: string;
+  }>;
 };
 
 export default async function CartPage({ searchParams }: PageProps) {
@@ -24,6 +28,7 @@ export default async function CartPage({ searchParams }: PageProps) {
       <CartPageClient
         success={params.success === "1"}
         cancelled={params.cancelled === "1"}
+        orderId={params.order}
       />
     </>
   );

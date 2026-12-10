@@ -43,7 +43,14 @@ export default async function AdminPage() {
     { done: true, label: "Stripe webhook endpoint (/api/stripe/webhook)" },
     { done: isMailConfigured(), label: "Resend email keys" },
     { done: isCloudinaryConfigured(), label: "Cloudinary upload keys" },
-    { done: Boolean(process.env.STRIPE_SECRET_KEY), label: "Stripe secret key" },
+    {
+      done: Boolean(
+        process.env.STRIPE_SECRET_KEY &&
+          !process.env.STRIPE_SECRET_KEY.includes("placeholder") &&
+          process.env.STRIPE_SECRET_KEY.length > 20,
+      ),
+      label: "Stripe secret key (real sk_test_/sk_live_)",
+    },
   ];
 
   return (

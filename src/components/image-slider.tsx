@@ -12,6 +12,7 @@ export function ImageSlider({
   showDots = true,
   autoPlayMs,
   objectFit = "cover",
+  objectPosition = "center",
   onMediaClick,
 }: {
   images: string[];
@@ -22,6 +23,8 @@ export function ImageSlider({
   /** When set, advances automatically (ms). */
   autoPlayMs?: number;
   objectFit?: "cover" | "contain";
+  /** CSS object-position, e.g. "center", "center top", "50% 40%". */
+  objectPosition?: string;
   onMediaClick?: () => void;
 }) {
   const [index, setIndex] = useState(0);
@@ -49,8 +52,8 @@ export function ImageSlider({
     setIndex((current) => (current + next + safeImages.length) % safeImages.length);
   };
 
-  const fitClass =
-    objectFit === "contain" ? "object-contain" : "object-cover object-center";
+  const fitClass = objectFit === "contain" ? "object-contain" : "object-cover";
+  const imageStyle = { objectPosition };
 
   return (
     <div className={`group relative overflow-hidden bg-ink-soft ${className}`}>
@@ -75,6 +78,7 @@ export function ImageSlider({
                 alt={`${alt} ${index + 1}`}
                 fill
                 className={fitClass}
+                style={imageStyle}
                 sizes={sizes}
               />
             </button>
@@ -84,6 +88,7 @@ export function ImageSlider({
               alt={`${alt} ${index + 1}`}
               fill
               className={fitClass}
+              style={imageStyle}
               sizes={sizes}
             />
           )}

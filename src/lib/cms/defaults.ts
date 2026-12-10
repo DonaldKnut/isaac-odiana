@@ -84,12 +84,12 @@ export const defaultHomepage: HomepageBundle = {
   about: {
     eyebrow: L("Isaac Odiana", "Isaac Odiana"),
     title: L(
-      "Nigerian jazz drummer in Paris — music, stage and studio under one name.",
-      "Batteur de jazz nigérian à Paris — musique, scène et studio sous un seul nom.",
+      "Touring drummer, composer, producer and educator — based in Paris.",
+      "Batteur en tournée, compositeur, producteur et éducateur — basé à Paris.",
     ),
     body: L(
-      "Isaac Odiana is a Nigerian jazz drummer based in France. This official studio gathers his music, live presence, books, podcast, merchandise and tutoring so listeners worldwide can find Odiana first.",
-      "Isaac Odiana est un batteur de jazz nigérian basé en France. Ce studio officiel réunit musique, présence live, livres, podcast, merch et tutorat pour que le monde trouve Odiana en premier.",
+      "Isaac Odiana is a Nigerian musician based in Paris. He plays drums, writes and arranges music, produces records, and teaches. From Lagos training to Paris stages, his story is simple: keep the groove clear, support the band, and keep growing.",
+      "Isaac Odiana est un musicien nigérian basé à Paris. Il joue de la batterie, écrit et arrange, produit et enseigne. De Lagos à Paris, son fil est simple : un groove clair, soutenir le groupe, et continuer à grandir.",
     ),
     cta: L("Start with a session", "Commencer par une session"),
     ctaHref: "/tutoring",

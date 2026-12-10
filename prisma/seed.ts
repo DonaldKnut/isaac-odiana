@@ -6,23 +6,55 @@ const prisma = new PrismaClient();
 const DEFAULT_BOOK_SLUGS = ["letters-from-the-studio", "night-rehearsals"];
 
 async function main() {
-  // Remove seeded placeholder books — books are published from admin + paid via Stripe.
+  // Remove old placeholder books only — keep real catalogue entries.
   await prisma.orderItem.deleteMany({
     where: {
-      product: {
-        OR: [
-          { slug: { in: DEFAULT_BOOK_SLUGS } },
-          { type: { in: [ProductType.BOOK_PHYSICAL, ProductType.BOOK_DIGITAL] } },
-        ],
-      },
+      product: { slug: { in: DEFAULT_BOOK_SLUGS } },
     },
   });
   await prisma.product.deleteMany({
-    where: {
-      OR: [
-        { slug: { in: DEFAULT_BOOK_SLUGS } },
-        { type: { in: [ProductType.BOOK_PHYSICAL, ProductType.BOOK_DIGITAL] } },
-      ],
+    where: { slug: { in: DEFAULT_BOOK_SLUGS } },
+  });
+
+  const queenPdf =
+    "private:another-one-bites-the-dust-queen-drum-transcription.pdf";
+  const queenCover =
+    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796918170/Another_One_Bites_the_Dust_m8upir.png";
+
+  await prisma.product.upsert({
+    where: { slug: "another-one-bites-the-dust-queen-drum-transcription" },
+    update: {
+      title: "Another One Bites the Dust — Queen Drum Transcription",
+      titleFr: "Another One Bites the Dust — Transcription batterie (Queen)",
+      description:
+        "Note-for-note drum transcription of Queen's Another One Bites the Dust. Digital PDF — purchase unlocks your private download. No free preview.",
+      descriptionFr:
+        "Transcription batterie note à note de Another One Bites the Dust (Queen). PDF numérique — l’achat débloque le téléchargement privé. Pas d’aperçu gratuit.",
+      type: ProductType.BOOK_DIGITAL,
+      priceCents: 1400,
+      currency: "EUR",
+      coverUrl: queenCover,
+      images: [queenCover],
+      stock: null,
+      digitalUrl: queenPdf,
+      published: true,
+    },
+    create: {
+      slug: "another-one-bites-the-dust-queen-drum-transcription",
+      title: "Another One Bites the Dust — Queen Drum Transcription",
+      titleFr: "Another One Bites the Dust — Transcription batterie (Queen)",
+      description:
+        "Note-for-note drum transcription of Queen's Another One Bites the Dust. Digital PDF — purchase unlocks your private download. No free preview.",
+      descriptionFr:
+        "Transcription batterie note à note de Another One Bites the Dust (Queen). PDF numérique — l’achat débloque le téléchargement privé. Pas d’aperçu gratuit.",
+      type: ProductType.BOOK_DIGITAL,
+      priceCents: 1400,
+      currency: "EUR",
+      coverUrl: queenCover,
+      images: [queenCover],
+      stock: null,
+      digitalUrl: queenPdf,
+      published: true,
     },
   });
 
@@ -184,7 +216,9 @@ async function main() {
     },
   });
 
-  console.log("Seed complete — default books removed; merch + tutoring remain.");
+  console.log(
+    "Seed complete — Queen drum transcription + merch + tutoring ready.",
+  );
 }
 
 main()

@@ -140,7 +140,7 @@ const en = {
   },
   cart: {
     success:
-      "Payment received — thank you. Fulfilment details will appear once confirmed.",
+      "Payment received — thank you. Digital files unlock below once payment is confirmed.",
     cancelled: "Checkout cancelled. Your cart is still here when you are ready.",
     empty: "Cart is empty",
     browseBooks: "Browse books →",
@@ -154,7 +154,7 @@ const en = {
     buy: "Buy with Stripe",
     redirecting: "Redirecting…",
     checkoutNote:
-      "Books and merch checkout uses Stripe. Orders are marked paid after confirmation.",
+      "Books and merch checkout uses Stripe. Digital PDFs unlock after payment — no free preview.",
     invalidEmail: "Invalid email",
     checkoutFailed: "Checkout failed",
     tryAgain: "Try again in a moment.",
@@ -165,6 +165,15 @@ const en = {
     drawerTitle: "Your bag",
     viewFullCart: "Expand cart",
     continueShopping: "Continue shopping",
+    orderId: "Order ID",
+    downloadClaimTitle: "Claim your download",
+    downloadClaimBody:
+      "Use the order ID from the success link and the email you paid with.",
+    getDownloads: "Get download links",
+    downloadFile: "Download",
+    downloadClaimFailed: "Could not unlock downloads for that order.",
+    payThenDownload:
+      "Purchase unlocks the PDF. There is no free preview on this short transcription.",
   },
     tutoring: {
       bookedPrefix: "Booking confirmed. Reference",
@@ -353,7 +362,8 @@ const en = {
         type: "Type",
         price: "Price (cents)",
         stock: "Stock",
-        digitalUrl: "Digital download URL",
+        digitalUrl:
+          "Digital asset (https URL or private:filename.pdf in /private/digital-books)",
         category: "Category",
         categoryFr: "Category (FR)",
         durationSec: "Duration (seconds)",
@@ -524,7 +534,7 @@ const fr = {
   },
   cart: {
     success:
-      "Paiement reçu — merci. Les détails de suivi apparaîtront une fois confirmé.",
+      "Paiement reçu — merci. Les fichiers numériques se débloquent ci-dessous une fois confirmé.",
     cancelled:
       "Paiement annulé. Votre panier est toujours là quand vous serez prêt.",
     empty: "Le panier est vide",
@@ -539,7 +549,7 @@ const fr = {
     buy: "Payer avec Stripe",
     redirecting: "Redirection…",
     checkoutNote:
-      "Les livres et le merch passent par Stripe. Les commandes sont marquées payées après confirmation.",
+      "Les livres et le merch passent par Stripe. Les PDF se débloquent après paiement — pas d’aperçu gratuit.",
     invalidEmail: "Email invalide",
     checkoutFailed: "Échec du paiement",
     tryAgain: "Réessayez dans un instant.",
@@ -550,6 +560,15 @@ const fr = {
     drawerTitle: "Votre sac",
     viewFullCart: "Ouvrir le panier",
     continueShopping: "Continuer vos achats",
+    orderId: "N° de commande",
+    downloadClaimTitle: "Récupérer votre téléchargement",
+    downloadClaimBody:
+      "Utilisez le n° de commande du lien de succès et l’email utilisé au paiement.",
+    getDownloads: "Obtenir les liens",
+    downloadFile: "Télécharger",
+    downloadClaimFailed: "Impossible de débloquer les téléchargements.",
+    payThenDownload:
+      "L’achat débloque le PDF. Pas d’aperçu gratuit sur cette transcription courte.",
   },
     tutoring: {
       bookedPrefix: "Réservation confirmée. Référence",
@@ -742,7 +761,8 @@ const fr = {
       type: "Type",
       price: "Prix (centimes)",
       stock: "Stock",
-      digitalUrl: "URL de téléchargement",
+      digitalUrl:
+        "Fichier numérique (URL https ou private:fichier.pdf dans /private/digital-books)",
       category: "Catégorie",
       categoryFr: "Catégorie (FR)",
       durationSec: "Durée (secondes)",

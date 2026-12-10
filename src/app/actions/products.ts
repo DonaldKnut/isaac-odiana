@@ -8,7 +8,7 @@ import { prisma } from "@/lib/prisma";
 import {
   firstZodError,
   nonNegativeIntSchema,
-  optionalUrlSchema,
+  optionalDigitalAssetSchema,
   positiveIntSchema,
   slugSchema,
   urlSchema,
@@ -55,7 +55,7 @@ export async function createProduct(
     currency: z.string().default("EUR"),
     images: z.array(urlSchema(locale)).min(1, t.validation.imagesRequired),
     stock: nonNegativeIntSchema.optional().nullable(),
-    digitalUrl: optionalUrlSchema(locale),
+    digitalUrl: optionalDigitalAssetSchema(locale),
     published: z.coerce.boolean().default(false),
   });
 
@@ -140,7 +140,7 @@ export async function updateProduct(
     currency: z.string().default("EUR"),
     images: z.array(urlSchema(locale)).min(1, t.validation.imagesRequired),
     stock: nonNegativeIntSchema.optional().nullable(),
-    digitalUrl: optionalUrlSchema(locale),
+    digitalUrl: optionalDigitalAssetSchema(locale),
     published: z.coerce.boolean().default(false),
   });
 

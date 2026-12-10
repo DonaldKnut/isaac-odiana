@@ -91,7 +91,7 @@ export function CartDrawer() {
                             src={item.coverUrl}
                             alt={item.title}
                             fill
-                            className="object-cover"
+                            className="object-cover object-center"
                             sizes="72px"
                           />
                         ) : null}

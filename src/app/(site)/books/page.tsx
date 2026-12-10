@@ -8,10 +8,15 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Books | Writing from the Studio",
   description:
-    "Books by Isaac Odiana — buy physical and digital editions securely with Stripe on isaacodiana.com.",
+    "Books and drum transcriptions by Isaac Odiana — pay with Stripe, then download digital PDFs. No free preview.",
   path: "/books",
   image: studioMedia.writing,
-  keywords: ["Isaac Odiana books", "Isaac Odiana livre"],
+  keywords: [
+    "Isaac Odiana books",
+    "Isaac Odiana livre",
+    "drum transcription",
+    "Queen drum chart",
+  ],
 });
 
 export default async function BooksPage() {

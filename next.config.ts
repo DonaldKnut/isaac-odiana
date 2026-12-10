@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 import path from "path";
 
 const nextConfig: NextConfig = {
+  // Keep paid PDF assets with the download API on Vercel.
+  outputFileTracingIncludes: {
+    "/api/downloads/file": ["./private/digital-books/**/*"],
+    "/api/downloads/claim": ["./private/digital-books/**/*"],
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },

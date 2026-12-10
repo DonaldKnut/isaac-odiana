@@ -1,6 +1,12 @@
 import { ProductType, type Product } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
+const PRIVATE_DIGITAL_PREFIX = "private:";
+
+function isPrivateDigitalKey(value: string | null | undefined) {
+  return Boolean(value?.startsWith(PRIVATE_DIGITAL_PREFIX));
+}
+
 export type ProductCardData = {
   id: string;
   slug: string;
@@ -14,7 +20,8 @@ export type ProductCardData = {
   coverUrl: string | null;
   images: string[];
   stock: number | null;
-  digitalUrl: string | null;
+  /** True when a paid download exists — never expose the raw digital URL to the client. */
+  hasDigital: boolean;
 };
 
 export function getProductImages(product: {
@@ -38,6 +45,7 @@ export function getProductImages(product: {
 
 export function toProductCard(product: Product): ProductCardData {
   const images = getProductImages(product);
+  const digital = product.digitalUrl;
   return {
     id: product.id,
     slug: product.slug,
@@ -51,7 +59,10 @@ export function toProductCard(product: Product): ProductCardData {
     coverUrl: images[0] ?? product.coverUrl,
     images,
     stock: product.stock,
-    digitalUrl: product.digitalUrl,
+    hasDigital: Boolean(
+      digital &&
+        (isPrivateDigitalKey(digital) || digital.startsWith("http")),
+    ),
   };
 }
 

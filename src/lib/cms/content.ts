@@ -66,6 +66,9 @@ export async function getHomepageContent(): Promise<HomepageBundle> {
     about: {
       ...defaultHomepage.about,
       ...value.about,
+      // Keep the current clear bio copy live even if CMS still holds an older draft.
+      title: defaultHomepage.about.title,
+      body: defaultHomepage.about.body,
       pillars: value.about?.pillars?.length
         ? value.about.pillars
         : defaultHomepage.about.pillars,

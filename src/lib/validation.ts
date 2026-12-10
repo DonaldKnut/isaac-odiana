@@ -45,6 +45,22 @@ export function optionalUrlSchema(locale: Locale = "en") {
     .or(z.literal(""));
 }
 
+/** Public https URL or private digital key: private:filename.pdf */
+export function optionalDigitalAssetSchema(locale: Locale = "en") {
+  return z
+    .string()
+    .trim()
+    .refine(
+      (value) =>
+        value === "" ||
+        value.startsWith("private:") ||
+        z.string().url().safeParse(value).success,
+      validationMessages(locale).url,
+    )
+    .optional()
+    .or(z.literal(""));
+}
+
 export const positiveIntSchema = z.coerce.number().int().positive();
 export const nonNegativeIntSchema = z.coerce.number().int().nonnegative();
 

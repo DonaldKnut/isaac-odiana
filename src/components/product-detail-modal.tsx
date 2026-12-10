@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Package } from "lucide-react";
 import { AddToCartButton } from "@/components/add-to-cart-button";
+import { BuyNowButton } from "@/components/buy-now-button";
 import { ImageSlider } from "@/components/image-slider";
 import { useLocale } from "@/components/locale-provider";
 import { ModalShell } from "@/components/modal-shell";
@@ -47,6 +48,8 @@ export function ProductDetailModal({
             alt={title}
             className="aspect-[4/5] h-full min-h-[280px] md:aspect-auto md:min-h-[520px]"
             sizes="(max-width: 768px) 100vw, 50vw"
+            objectFit="cover"
+            objectPosition="center"
           />
         </motion.div>
 
@@ -90,24 +93,30 @@ export function ProductDetailModal({
                 {product.stock} {t.product.inStock}
               </p>
             ) : null}
+            {product.hasDigital || product.type === "BOOK_DIGITAL" ? (
+              <p className="mt-4 text-sm text-sand/80">{t.cart.payThenDownload}</p>
+            ) : null}
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <AddToCartButton
-              productId={product.id}
-              slug={product.slug}
-              title={title}
-              priceCents={product.priceCents}
-              currency={product.currency}
-              coverUrl={product.coverUrl}
-            />
-            <button
-              type="button"
-              onClick={onClose}
-              className="cursor-pointer text-[0.65rem] uppercase tracking-[0.2em] text-smoke transition hover:text-parchment"
-            >
-              {t.keepBrowsing}
-            </button>
+          <div className="mt-10 flex flex-col gap-4">
+            <div className="flex flex-wrap items-center gap-4">
+              <AddToCartButton
+                productId={product.id}
+                slug={product.slug}
+                title={title}
+                priceCents={product.priceCents}
+                currency={product.currency}
+                coverUrl={product.coverUrl}
+              />
+              <button
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer text-[0.65rem] uppercase tracking-[0.2em] text-smoke transition hover:text-parchment"
+              >
+                {t.keepBrowsing}
+              </button>
+            </div>
+            <BuyNowButton productId={product.id} />
           </div>
         </motion.div>
       </div>

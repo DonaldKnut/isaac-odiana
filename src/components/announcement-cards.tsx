@@ -10,12 +10,14 @@ import {
   Mic2,
 } from "lucide-react";
 import { ImageSlider } from "@/components/image-slider";
+import { MixtapeCountdown } from "@/components/mixtape-countdown";
 import { MixtapeCoverSlider } from "@/components/mixtape-cover-slider";
 import { StudioPreviewModal } from "@/components/studio-preview-modal";
 import { useLocale } from "@/components/locale-provider";
 import { useLocalized } from "@/components/localized";
 import type { AnnouncementItem } from "@/lib/cms/types";
 import { studioMedia } from "@/lib/media";
+import { mixtapeDrop } from "@/lib/mixtape";
 import { cn } from "@/lib/utils";
 
 const dropGallery = [
@@ -97,6 +99,14 @@ function AnnouncementCardShell({
         primaryHref={href}
         secondaryLabel={ui.pages.announcements.viewAll}
         secondaryHref="/announcements"
+        afterBody={
+          item.kind === "mixtape" ? (
+            <MixtapeCountdown
+              releaseAt={mixtapeDrop.releaseAt}
+              size="compact"
+            />
+          ) : undefined
+        }
       />
     </>
   );
@@ -144,7 +154,12 @@ export function HomeAnnouncementCard({
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-sand/90">
             {t(item.excerpt)}
           </p>
-          <span className="mt-5 inline-flex text-[0.62rem] uppercase tracking-[0.18em] text-amber-bright">
+          <MixtapeCountdown
+            releaseAt={mixtapeDrop.releaseAt}
+            size="compact"
+            className="mt-5"
+          />
+          <span className="mt-4 inline-flex text-[0.62rem] uppercase tracking-[0.18em] text-amber-bright">
             {ctaByKind.mixtape[locale]}
           </span>
         </div>
@@ -313,6 +328,11 @@ export function AnnouncementArchiveCard({
                 <p className="mt-5 text-base leading-relaxed text-sand">
                   {t(item.excerpt)}
                 </p>
+                <MixtapeCountdown
+                  releaseAt={mixtapeDrop.releaseAt}
+                  size="compact"
+                  className="mt-6"
+                />
                 <span className="mt-8 inline-flex w-fit items-center gap-2 border border-amber/45 bg-amber/10 px-5 py-3 text-[0.65rem] uppercase tracking-[0.18em] text-amber-bright">
                   <Disc3 className="h-3.5 w-3.5" strokeWidth={1.6} />
                   {ctaByKind.mixtape[locale]}
@@ -425,6 +445,14 @@ export function AnnouncementArchiveCard({
           href !== "/announcements" ? ui.pages.announcements.viewAll : undefined
         }
         secondaryHref={href !== "/announcements" ? "/announcements" : undefined}
+        afterBody={
+          item.kind === "mixtape" ? (
+            <MixtapeCountdown
+              releaseAt={mixtapeDrop.releaseAt}
+              size="compact"
+            />
+          ) : undefined
+        }
       />
     </>
   );

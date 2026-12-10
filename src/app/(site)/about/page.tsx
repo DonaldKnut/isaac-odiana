@@ -14,7 +14,7 @@ import {
 export const metadata = pageMetadata({
   title: "About Isaac Odiana | Artist · Drummer · Composer · Producer · Educator",
   description:
-    "Isaac Odiana — Nigerian artist, drummer, composer, producer and educator based in Paris. Music, stage craft and studio mentorship under one name.",
+    "Isaac Odiana is a touring drummer, composer, arranger, producer and educator based in Paris — from Lagos training to stages across more than 10 countries.",
   path: "/about",
   image: studioMedia.portrait,
   type: "profile",
@@ -24,6 +24,7 @@ export const metadata = pageMetadata({
     "Nigerian drummer Paris",
     "batteur jazz nigérian",
     "who is Isaac Odiana",
+    "Forever Is Now",
   ],
 });
 
@@ -90,13 +91,15 @@ export default function AboutPage() {
             Artist · Drummer · Composer · Producer · Educator
           </p>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-smoke md:text-xl">
-            Nigerian craft based in Paris — five roles, one name.
+            A touring musician based in Paris — drums, writing, production and
+            teaching under one name.
           </p>
           <p
             lang="fr"
             className="mt-3 max-w-2xl text-base leading-relaxed text-smoke/90 md:text-lg"
           >
-            Un craft nigérian basé à Paris — cinq rôles, un seul nom.
+            Un musicien en tournée basé à Paris — batterie, écriture, production
+            et enseignement sous un seul nom.
           </p>
         </div>
       </section>
@@ -108,39 +111,63 @@ export default function AboutPage() {
           </h2>
           <div className="mt-6 space-y-5 text-base leading-relaxed text-smoke md:text-lg">
             <p>
-              Isaac Odiana is an{" "}
-              <strong className="font-medium text-parchment">artist</strong>{" "}
-              first — a Nigerian creative rooted in Paris, building work that
-              moves between stage, studio and teaching.
+              Isaac Odiana is a{" "}
+              <strong className="font-medium text-parchment">
+                touring drummer, composer, arranger, producer and educator
+              </strong>
+              . He lives and works in Paris.
             </p>
             <p>
-              As a{" "}
-              <strong className="font-medium text-parchment">drummer</strong>, he
-              brings Afro-jazz vocabulary, gospel intensity and contemporary
-              improvisation: pocket that holds a band while leaving air for the
-              melody. He appears with Blackmany Trio, Senia Jazz Quintet and
-              Alex Terrier Quintet across Paris venues from Sunside to La Seine
-              Musicale.
+              His work has been recognized with residencies and fellowships —
+              including a recent{" "}
+              <strong className="font-medium text-parchment">
+                Debut TFS Jazz radio session with Blackmany Trio
+              </strong>
+              .
             </p>
             <p>
-              As a{" "}
-              <strong className="font-medium text-parchment">composer</strong>{" "}
-              and{" "}
-              <strong className="font-medium text-parchment">producer</strong>,
-              he writes and shapes records with the same discipline he brings to
-              the kit — arrangement, feel and finish under one roof.
+              He grew up playing percussion with friends in his hometown. As a
+              teenager he chose the drums, found a natural feel for rhythm, and
+              decided to make music his life.
             </p>
             <p>
-              As an{" "}
-              <strong className="font-medium text-parchment">educator</strong>,
-              he offers private tutoring so serious students can study groove,
-              phrasing and process without noise.
+              After school he trained at{" "}
+              <strong className="font-medium text-parchment">
+                Peter King Music College
+              </strong>{" "}
+              in Lagos, Nigeria — founded in 1982 and named after the Nigerian
+              jazz saxophonist Peter King. He graduated top of his class, then
+              moved to Paris to study at the{" "}
+              <strong className="font-medium text-parchment">
+                American School of Modern Music (ASMM)
+              </strong>
+              , where he earned his diploma.
+            </p>
+            <p>
+              In every setting, Isaac expands the rhythm while supporting the
+              musicians around him. He has performed and recorded with{" "}
+              <strong className="font-medium text-parchment">
+                Blackmany, Senia Jazz Quintet, Alino Yes Papa, Kali Kamga, Joe
+                Legacy, Zosu Brothers and OYE-IWU
+              </strong>
+              .
+            </p>
+            <p>
+              With five years as a professional and performances in more than 10
+              countries, he is just getting started. Next up: his debut project{" "}
+              <strong className="font-medium text-parchment">
+                Forever Is Now
+              </strong>
+              , the drum solo{" "}
+              <strong className="font-medium text-parchment">“Peace”</strong>,
+              and new percussion work for audiences worldwide.
             </p>
             <p lang="fr">
-              Isaac Odiana est artiste, batteur, compositeur, producteur et
-              éducateur. Basé à Paris, il relie scène, studio et mentorat sous
-              un seul nom — afro-jazz, ferveur gospel et improvisation
-              contemporaine.
+              Isaac Odiana est batteur en tournée, compositeur, arrangeur,
+              producteur et éducateur, basé à Paris. Formé au Peter King Music
+              College (Lagos) puis diplômé de l’American School of Modern Music,
+              il a joué et enregistré avec Blackmany, Senia Jazz Quintet et
+              d’autres formations — et prépare Forever Is Now.
             </p>
           </div>
         </Reveal>

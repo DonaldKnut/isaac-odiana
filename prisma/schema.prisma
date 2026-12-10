@@ -150,19 +150,22 @@ model Booking {
 }
 
 model Order {
-  id              String      @id @default(cuid())
-  userId          String?
-  user            User?       @relation(fields: [userId], references: [id])
-  email           String
-  status          OrderStatus @default(PENDING)
-  totalCents      Int
-  currency        String      @default("EUR")
-  stripeSessionId String?
-  shippingName    String?
-  shippingAddress Json?
-  createdAt       DateTime    @default(now())
-  updatedAt       DateTime    @updatedAt
-  items           OrderItem[]
+  id                    String      @id @default(cuid())
+  userId                String?
+  user                  User?       @relation(fields: [userId], references: [id])
+  email                 String
+  status                OrderStatus @default(PENDING)
+  totalCents            Int
+  currency              String      @default("EUR")
+  stripeSessionId       String?     @unique
+  stripePaymentIntentId String?
+  /// Client/server idempotency key — reuse PENDING checkout instead of double-charging.
+  idempotencyKey        String?     @unique
+  shippingName          String?
+  shippingAddress       Json?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+  items                 OrderItem[]
 
   @@index([email])
   @@index([status])

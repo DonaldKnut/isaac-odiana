@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import { CheckoutButton } from "@/components/checkout-button";
+import { DownloadClaim } from "@/components/download-claim";
 import { useCart } from "@/components/cart-provider";
 import { IconBadge, WaveIllustration } from "@/components/illustrations";
 import { useLocale } from "@/components/locale-provider";
@@ -12,20 +13,18 @@ import { formatMoney } from "@/lib/utils";
 export function CartPageClient({
   success,
   cancelled,
+  orderId,
 }: {
   success?: boolean;
   cancelled?: boolean;
+  orderId?: string;
 }) {
   const { items, subtotalCents, setQuantity, removeItem } = useCart();
   const { t } = useLocale();
 
   return (
     <section className="mx-auto max-w-7xl px-6 py-16 md:px-10">
-      {success ? (
-        <p className="mb-8 border border-amber/40 bg-amber/10 px-4 py-3 text-sm text-amber-bright">
-          {t.cart.success}
-        </p>
-      ) : null}
+      {success ? <DownloadClaim orderId={orderId} /> : null}
       {cancelled ? (
         <p className="mb-8 border border-line px-4 py-3 text-sm text-smoke">
           {t.cart.cancelled}
@@ -60,7 +59,7 @@ export function CartPageClient({
                       src={item.coverUrl}
                       alt={item.title}
                       fill
-                      className="object-cover"
+                      className="object-cover object-center"
                       sizes="80px"
                     />
                   ) : null}

@@ -18,6 +18,7 @@ export function StudioPreviewModal({
   onPrimary,
   secondaryLabel,
   secondaryHref,
+  afterBody,
 }: {
   open: boolean;
   onClose: () => void;
@@ -30,6 +31,7 @@ export function StudioPreviewModal({
   onPrimary?: () => void;
   secondaryLabel?: string;
   secondaryHref?: string;
+  afterBody?: React.ReactNode;
 }) {
   const { t } = useLocale();
 
@@ -75,6 +77,7 @@ export function StudioPreviewModal({
             <p className="text-sm leading-relaxed text-sand/90 md:text-base">
               {body}
             </p>
+            {afterBody ? <div className="mt-6">{afterBody}</div> : null}
           </div>
 
           <div className="flex flex-wrap items-center gap-3 border-t border-line px-5 py-4 md:px-7">

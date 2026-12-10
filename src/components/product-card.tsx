@@ -23,6 +23,8 @@ export function ProductCard({
         alt={title}
         className="aspect-[3/4]"
         sizes="(max-width: 768px) 100vw, 25vw"
+        objectFit="cover"
+        objectPosition="center"
         onMediaClick={() => onOpen(product)}
       />
       <button

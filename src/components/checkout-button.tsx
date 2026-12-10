@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CreditCard } from "lucide-react";
 import { z } from "zod";
 import { useCart } from "@/components/cart-provider";
+import { rememberCheckoutEmail } from "@/components/download-claim";
 import { useLocale } from "@/components/locale-provider";
 import { useToast } from "@/components/toast-provider";
 import { UiButton } from "@/components/ui-button";
@@ -56,6 +57,7 @@ export function CheckoutButton() {
         return;
       }
 
+      rememberCheckoutEmail(parsed.data.email);
       toast.success(t.cart.redirectingStripe, t.cart.securePayment);
       clear();
       window.location.href = data.url;
