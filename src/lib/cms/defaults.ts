@@ -598,7 +598,7 @@ export const defaultAnnouncements: AnnouncementsBundle = {
         "A limited restock of Letters from the Studio is available in the bookstore while stock lasts.",
         "Un réassort limité de Letters from the Studio est disponible en librairie tant que le stock dure.",
       ),
-      image: studioMedia.writing,
+      image: isaacMedia.images.about,
       href: "/books",
       published: true,
       publishedAt: new Date().toISOString(),

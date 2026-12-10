@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Home,
   LayoutDashboard,
@@ -15,72 +15,106 @@ import { siteNavIcons } from "@/components/illustrations";
 import { useLocale } from "@/components/locale-provider";
 import { cn } from "@/lib/utils";
 
-function NavGlyph({
-  icon: Icon,
-  active,
-  label,
-  badge,
-}: {
+type NavItem = {
+  key: string;
+  href?: string;
+  label: string;
   icon: LucideIcon;
   active: boolean;
-  label: string;
+  onClick?: () => void;
   badge?: number;
-}) {
-  return (
-    <span className="relative flex flex-col items-center justify-end">
-      <motion.span
-        layout
-        initial={false}
-        animate={
-          active
-            ? {
-                y: -10,
-                width: 48,
-                height: 48,
-                borderColor: "rgba(184, 146, 74, 0.55)",
-                backgroundColor: "rgba(11, 10, 9, 1)",
-                boxShadow: "0 10px 30px rgba(0,0,0,0.45)",
-              }
-            : {
-                y: 0,
-                width: 28,
-                height: 28,
-                borderColor: "rgba(242, 235, 225, 0)",
-                backgroundColor: "rgba(11, 10, 9, 0)",
-                boxShadow: "0 0 0 rgba(0,0,0,0)",
-              }
-        }
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className={cn(
-          "relative inline-flex items-center justify-center border",
-          active ? "text-amber-bright" : "text-current",
-        )}
-      >
-        <Icon
-          className={cn(
-            "transition-all duration-300",
-            active ? "h-5 w-5" : "h-4 w-4",
-          )}
-          strokeWidth={active ? 1.85 : 1.6}
-        />
-        {badge && badge > 0 ? (
-          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center bg-amber px-1 text-[0.55rem] font-medium text-ink">
-            {badge > 99 ? "99+" : badge}
-          </span>
+};
+
+function DockItem({ item }: { item: NavItem }) {
+  const Icon = item.icon;
+  const inner = (
+    <motion.span
+      whileTap={{ scale: 0.92 }}
+      className="relative flex h-12 w-full flex-col items-center justify-center gap-0.5"
+    >
+      <span className="relative inline-flex h-8 w-8 items-center justify-center">
+        {item.active ? (
+          <motion.span
+            layoutId="mobile-dock-glow"
+            className="absolute inset-0 rounded-full bg-amber/15 ring-1 ring-amber/35"
+            transition={{ type: "spring", stiffness: 380, damping: 28 }}
+          />
         ) : null}
-      </motion.span>
+        <motion.span
+          animate={{
+            y: item.active ? -1 : 0,
+            scale: item.active ? 1.06 : 1,
+            color: item.active
+              ? "rgb(212, 176, 106)"
+              : "rgba(212, 194, 166, 0.72)",
+          }}
+          transition={{ type: "spring", stiffness: 420, damping: 30 }}
+          className="relative z-[1] inline-flex"
+        >
+          <Icon className="h-[1.15rem] w-[1.15rem]" strokeWidth={item.active ? 1.9 : 1.55} />
+        </motion.span>
+        <AnimatePresence>
+          {item.badge && item.badge > 0 ? (
+            <motion.span
+              key="badge"
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.6, opacity: 0 }}
+              className="absolute -right-1 -top-1 z-[2] flex h-4 min-w-4 items-center justify-center rounded-full bg-amber px-1 text-[0.55rem] font-medium text-ink"
+            >
+              {item.badge > 99 ? "99+" : item.badge}
+            </motion.span>
+          ) : null}
+        </AnimatePresence>
+      </span>
       <motion.span
-        initial={false}
         animate={{
-          color: active ? "rgb(212, 176, 106)" : "rgba(139, 128, 116, 1)",
-          y: active ? -2 : 0,
+          opacity: item.active ? 1 : 0.55,
+          color: item.active
+            ? "rgb(212, 176, 106)"
+            : "rgba(139, 128, 116, 1)",
         }}
-        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-1 max-w-full truncate text-[0.55rem] uppercase tracking-[0.14em]"
+        className="max-w-full truncate text-[0.52rem] uppercase tracking-[0.16em]"
       >
-        {label}
+        {item.label}
       </motion.span>
-    </span>
+      {item.active ? (
+        <motion.span
+          layoutId="mobile-dock-dot"
+          className="absolute bottom-0.5 h-0.5 w-3 rounded-full bg-amber-bright"
+          transition={{ type: "spring", stiffness: 420, damping: 32 }}
+        />
+      ) : null}
+    </motion.span>
+  );
+
+  const className = cn(
+    "relative min-w-0 flex-1 rounded-2xl outline-none transition-colors",
+    "focus-visible:ring-1 focus-visible:ring-amber/50",
+  );
+
+  if (item.onClick) {
+    return (
+      <button
+        type="button"
+        onClick={item.onClick}
+        aria-label={item.label}
+        aria-haspopup={item.key === "cart" ? "dialog" : undefined}
+        className={className}
+      >
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <Link
+      href={item.href ?? "/"}
+      aria-current={item.active ? "page" : undefined}
+      className={className}
+    >
+      {inner}
+    </Link>
   );
 }
 
@@ -95,10 +129,11 @@ export function MobileBottomNav({ isAdmin = false }: { isAdmin?: boolean }) {
     pathname.startsWith("/books/") ||
     pathname.startsWith("/products/");
   const onMusic = pathname === "/music" || pathname.startsWith("/music/");
+  const onCart = pathname === "/cart" || pathname.startsWith("/cart/");
   const onLogin =
     pathname.startsWith("/admin/login") || pathname.startsWith("/admin");
 
-  const left = [
+  const items: NavItem[] = [
     {
       key: "home",
       href: "/",
@@ -113,9 +148,14 @@ export function MobileBottomNav({ isAdmin = false }: { isAdmin?: boolean }) {
       icon: siteNavIcons.books,
       active: onBooks,
     },
-  ] as const;
-
-  const right = [
+    {
+      key: "cart",
+      label: t.nav.cart,
+      icon: ShoppingBag,
+      active: onCart,
+      onClick: openDrawer,
+      badge: count,
+    },
     {
       key: "music",
       href: "/music",
@@ -140,57 +180,29 @@ export function MobileBottomNav({ isAdmin = false }: { isAdmin?: boolean }) {
           icon: LogIn,
           active: onLogin,
         },
-  ] as const;
+  ];
 
   return (
     <nav
       aria-label="Mobile"
-      className="fixed inset-x-0 bottom-0 z-[88] border-t border-line/80 bg-ink/92 px-2 pb-[max(0.55rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl md:hidden"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[88] px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] md:hidden"
     >
-      <div className="mx-auto grid max-w-lg grid-cols-5 items-end gap-1">
-        {left.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.key}
-              href={item.href}
-              aria-current={item.active ? "page" : undefined}
-              className="flex min-w-0 flex-col items-center px-1 py-1 text-smoke transition hover:text-parchment"
-            >
-              <NavGlyph icon={Icon} active={item.active} label={item.label} />
-            </Link>
-          );
-        })}
-
-        <button
-          type="button"
-          onClick={openDrawer}
-          aria-label={t.nav.cart}
-          aria-haspopup="dialog"
-          className="flex min-w-0 flex-col items-center px-1 py-1 text-smoke transition hover:text-parchment"
-        >
-          <NavGlyph
-            icon={ShoppingBag}
-            active
-            label={t.nav.cart}
-            badge={count}
-          />
-        </button>
-
-        {right.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.key}
-              href={item.href}
-              aria-current={item.active ? "page" : undefined}
-              className="flex min-w-0 flex-col items-center px-1 py-1 text-smoke transition hover:text-parchment"
-            >
-              <NavGlyph icon={Icon} active={item.active} label={item.label} />
-            </Link>
-          );
-        })}
-      </div>
+      <motion.div
+        initial={{ y: 28, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-auto mx-auto max-w-md"
+      >
+        <div className="relative overflow-hidden rounded-[1.65rem] border border-parchment/12 bg-ink/80 shadow-[0_18px_50px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
+          <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-amber/35 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(184,146,74,0.08),transparent_55%)]" />
+          <div className="relative flex items-stretch gap-0.5 px-1.5 py-1.5">
+            {items.map((item) => (
+              <DockItem key={item.key} item={item} />
+            ))}
+          </div>
+        </div>
+      </motion.div>
     </nav>
   );
 }

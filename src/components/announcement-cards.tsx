@@ -9,12 +9,22 @@ import {
   Megaphone,
   Mic2,
 } from "lucide-react";
+import { ImageSlider } from "@/components/image-slider";
 import { MixtapeCoverSlider } from "@/components/mixtape-cover-slider";
 import { StudioPreviewModal } from "@/components/studio-preview-modal";
 import { useLocale } from "@/components/locale-provider";
 import { useLocalized } from "@/components/localized";
 import type { AnnouncementItem } from "@/lib/cms/types";
+import { studioMedia } from "@/lib/media";
 import { cn } from "@/lib/utils";
+
+const dropGallery = [
+  studioMedia.portrait,
+  studioMedia.writing,
+  studioMedia.studio,
+  studioMedia.mentorship,
+  studioMedia.jazzStage,
+];
 
 const kindLabel: Record<AnnouncementItem["kind"], { en: string; fr: string }> = {
   episode: { en: "Episode", fr: "Épisode" },
@@ -186,6 +196,9 @@ export function HomeAnnouncementCard({
   }
 
   if (item.kind === "drop") {
+    const images = [item.image, ...dropGallery].filter(
+      (url, index, list) => Boolean(url) && list.indexOf(url) === index,
+    );
     return (
       <AnnouncementCardShell
         item={item}
@@ -195,14 +208,15 @@ export function HomeAnnouncementCard({
         )}
       >
         <div className="relative overflow-hidden">
-          <Image
-            src={item.image}
+          <ImageSlider
+            images={images}
             alt={t(item.title)}
-            fill
-            className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+            className="absolute inset-0"
             sizes="(max-width: 768px) 100vw, 33vw"
+            autoPlayMs={4500}
+            objectFit="cover"
           />
-          <div className="absolute left-4 top-4 border border-parchment/25 bg-ink/75 px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.18em] text-parchment backdrop-blur-sm">
+          <div className="pointer-events-none absolute left-4 top-4 z-[2] border border-parchment/25 bg-ink/75 px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.18em] text-parchment backdrop-blur-sm">
             {kindLabel.drop[locale]}
           </div>
         </div>
@@ -341,12 +355,16 @@ export function AnnouncementArchiveCard({
         ) : item.kind === "drop" ? (
           <article className="grid overflow-hidden border border-line transition hover:border-amber/35 md:grid-cols-[0.7fr_1.3fr]">
             <div className="relative min-h-[280px] bg-[#12100e] md:min-h-full">
-              <Image
-                src={item.image}
+              <ImageSlider
+                images={[item.image, ...dropGallery].filter(
+                  (url, index, list) =>
+                    Boolean(url) && list.indexOf(url) === index,
+                )}
                 alt={t(item.title)}
-                fill
-                className="object-cover object-top"
+                className="absolute inset-0 min-h-[280px] md:min-h-full"
                 sizes="(max-width: 768px) 100vw, 35vw"
+                autoPlayMs={4800}
+                objectFit="cover"
               />
             </div>
             <div className="flex flex-col justify-center px-6 py-10 md:px-12">

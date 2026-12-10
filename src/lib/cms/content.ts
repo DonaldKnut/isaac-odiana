@@ -14,7 +14,7 @@ import type {
   MusicWorkContent,
   SiteSettings,
 } from "@/lib/cms/types";
-import { mixtapeArt } from "@/lib/media";
+import { mixtapeArt, studioMedia } from "@/lib/media";
 
 export const CMS_KEYS = {
   homepage: "homepage",
@@ -235,28 +235,50 @@ export async function getAnnouncementsContent(): Promise<AnnouncementsBundle> {
   const fallbackMixtape = defaultAnnouncements.items.find(
     (item) => item.kind === "mixtape",
   );
+  const fallbackByKind: Record<string, string> = {
+    mixtape: mixtapeArt.front,
+    episode: studioMedia.mic,
+    drop: studioMedia.portrait,
+    song: studioMedia.jazzStage,
+    general: studioMedia.studio,
+  };
   const items = (value.items?.length ? value.items : defaultAnnouncements.items).map(
     (item) => {
-      if (item.kind !== "mixtape") return item;
       const title = `${item.title?.en ?? ""} ${item.title?.fr ?? ""}`.toUpperCase();
-      if (title.includes("SHAKARA") || title.includes("FOREVER")) {
+      const imageBroken =
+        !item.image ||
+        !item.image.startsWith("http") ||
+        item.image.includes("unsplash.com") ||
+        item.image.includes("example.com");
+
+      if (item.kind === "mixtape") {
+        if (title.includes("SHAKARA") || title.includes("FOREVER")) {
+          return {
+            ...item,
+            ...(fallbackMixtape ?? {}),
+            id: item.id,
+            published: item.published,
+            pinned: item.pinned ?? true,
+            publishedAt: item.publishedAt,
+            image: mixtapeArt.front,
+          };
+        }
+        if (
+          imageBroken ||
+          item.image.includes("REBORN") ||
+          item.image.includes("reborn") ||
+          item.image.includes("dajpllbyu")
+        ) {
+          return { ...item, image: mixtapeArt.front };
+        }
+        return item;
+      }
+
+      if (imageBroken || title.includes("LETTERS")) {
         return {
           ...item,
-          ...(fallbackMixtape ?? {}),
-          id: item.id,
-          published: item.published,
-          pinned: item.pinned ?? true,
-          publishedAt: item.publishedAt,
-          image: mixtapeArt.front,
+          image: fallbackByKind[item.kind] ?? studioMedia.portrait,
         };
-      }
-      if (
-        !item.image ||
-        item.image.includes("REBORN") ||
-        item.image.includes("reborn") ||
-        item.image.includes("dajpllbyu")
-      ) {
-        return { ...item, image: mixtapeArt.front };
       }
       return item;
     },
