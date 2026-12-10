@@ -6,11 +6,13 @@ import {
   CalendarDays,
   Disc3,
   LayoutDashboard,
+  Megaphone,
   Mic2,
   Package,
   PenLine,
   ShoppingBag,
   Sparkles,
+  UserRound,
   WalletCards,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -160,7 +162,55 @@ export const siteNavIcons = {
   shop: ShoppingBag,
   tutoring: Sparkles,
   cart: ShoppingBag,
+  about: UserRound,
+  concerts: CalendarDays,
+  announcements: Megaphone,
 } as const;
+
+export function StageIllustration({ className = "h-16 w-16" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden>
+      <path
+        d="M8 46h48M14 46V28l18-10 18 10v18"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        className="text-brass"
+      />
+      <path
+        d="M24 46v-8h16v8M32 18v8"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        className="text-amber"
+      />
+      <circle cx="32" cy="14" r="3" className="fill-amber/30 stroke-amber" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+export function PortraitIllustration({
+  className = "h-16 w-16",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden>
+      <circle
+        cx="32"
+        cy="24"
+        r="10"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        className="text-brass"
+      />
+      <path
+        d="M14 52c4-10 12-14 18-14s14 4 18 14"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        className="text-amber"
+      />
+    </svg>
+  );
+}
 
 export const adminStatIcons = {
   Orders: WalletCards,

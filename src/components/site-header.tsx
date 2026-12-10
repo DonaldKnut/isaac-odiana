@@ -1,21 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CalendarHeart,
   ChevronDown,
   LayoutDashboard,
   LogIn,
-  Megaphone,
   ShoppingBag,
-  Sparkles,
+  type LucideIcon,
 } from "lucide-react";
 import { BookCtaModal } from "@/components/book-cta-modal";
 import { BrandLogo } from "@/components/brand-logo";
 import { useCart } from "@/components/cart-provider";
-import { siteNavIcons } from "@/components/illustrations";
+import {
+  BookIllustration,
+  NoteIllustration,
+  PortraitIllustration,
+  StageIllustration,
+  WaveIllustration,
+  siteNavIcons,
+} from "@/components/illustrations";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLocale } from "@/components/locale-provider";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
@@ -24,6 +30,23 @@ import { studioMedia } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
 type StudioPreview = "announcements" | "tutoring" | null;
+type MegaKey = "artist" | "catalogue" | "studio";
+
+type MegaLink = {
+  href?: string;
+  label: string;
+  blurb: string;
+  icon: LucideIcon;
+  preview?: StudioPreview;
+};
+
+type MegaGroup = {
+  key: MegaKey;
+  label: string;
+  blurb: string;
+  art: ReactNode;
+  links: MegaLink[];
+};
 
 export function SiteHeader({ adminOffset = false }: { adminOffset?: boolean }) {
   const { count, openDrawer, drawerOpen } = useCart();
@@ -31,7 +54,8 @@ export function SiteHeader({ adminOffset = false }: { adminOffset?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [bookOpen, setBookOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState<MegaKey | null>(null);
+  const [mobileSection, setMobileSection] = useState<MegaKey | null>("catalogue");
   const [studioPreview, setStudioPreview] = useState<StudioPreview>(null);
   const [cartReady, setCartReady] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
@@ -41,20 +65,95 @@ export function SiteHeader({ adminOffset = false }: { adminOffset?: boolean }) {
     setCartReady(true);
   }, []);
 
-  function openMega() {
+  const groups: MegaGroup[] = [
+    {
+      key: "artist",
+      label: t.nav.artist,
+      blurb: t.nav.artistBlurb,
+      art: <PortraitIllustration className="h-14 w-14 text-brass" />,
+      links: [
+        {
+          href: "/about",
+          label: t.nav.about,
+          blurb: t.nav.aboutBlurb,
+          icon: siteNavIcons.about,
+        },
+        {
+          href: "/concerts",
+          label: t.nav.concerts,
+          blurb: t.nav.concertsBlurb,
+          icon: siteNavIcons.concerts,
+        },
+      ],
+    },
+    {
+      key: "catalogue",
+      label: t.nav.catalogue,
+      blurb: t.nav.catalogueBlurb,
+      art: <NoteIllustration className="h-14 w-14" />,
+      links: [
+        {
+          href: "/music",
+          label: t.nav.music,
+          blurb: t.nav.musicBlurb,
+          icon: siteNavIcons.music,
+        },
+        {
+          href: "/books",
+          label: t.nav.books,
+          blurb: t.nav.booksBlurb,
+          icon: siteNavIcons.books,
+        },
+        {
+          href: "/podcast",
+          label: t.nav.podcast,
+          blurb: t.nav.podcastBlurb,
+          icon: siteNavIcons.podcast,
+        },
+        {
+          href: "/shop",
+          label: t.nav.shop,
+          blurb: t.nav.shopBlurb,
+          icon: siteNavIcons.shop,
+        },
+      ],
+    },
+    {
+      key: "studio",
+      label: t.nav.studio,
+      blurb: t.nav.studioBlurb,
+      art: <StageIllustration className="h-14 w-14" />,
+      links: [
+        {
+          preview: "announcements",
+          label: t.nav.announcements,
+          blurb: t.nav.announcementsBlurb,
+          icon: siteNavIcons.announcements,
+        },
+        {
+          preview: "tutoring",
+          label: t.nav.tutoring,
+          blurb: t.nav.tutoringBlurb,
+          icon: siteNavIcons.tutoring,
+        },
+      ],
+    },
+  ];
+
+  function openMega(key: MegaKey) {
     if (megaCloseTimer.current) {
       window.clearTimeout(megaCloseTimer.current);
       megaCloseTimer.current = null;
     }
-    setMegaOpen(true);
+    setMegaOpen(key);
   }
 
   function scheduleCloseMega() {
     if (megaCloseTimer.current) window.clearTimeout(megaCloseTimer.current);
     megaCloseTimer.current = window.setTimeout(() => {
-      setMegaOpen(false);
+      setMegaOpen(null);
       megaCloseTimer.current = null;
-    }, 140);
+    }, 160);
   }
 
   useEffect(() => {
@@ -62,35 +161,6 @@ export function SiteHeader({ adminOffset = false }: { adminOffset?: boolean }) {
       if (megaCloseTimer.current) window.clearTimeout(megaCloseTimer.current);
     };
   }, []);
-
-  const links = [
-    { href: "/about", label: t.nav.about },
-    { href: "/music", label: t.nav.music },
-    { href: "/concerts", label: t.nav.concerts },
-    { href: "/books", label: t.nav.books },
-    { href: "/podcast", label: t.nav.podcast },
-    { href: "/shop", label: t.nav.shop },
-  ];
-
-  const mobileLinks = [
-    { href: "/music", label: t.nav.music, icon: siteNavIcons.music },
-    { href: "/books", label: t.nav.books, icon: siteNavIcons.books },
-    { href: "/podcast", label: t.nav.podcast, icon: siteNavIcons.podcast },
-    { href: "/shop", label: t.nav.shop, icon: siteNavIcons.shop },
-  ];
-
-  const mobileStudio = [
-    {
-      key: "announcements" as const,
-      label: t.nav.announcements,
-      icon: Megaphone,
-    },
-    {
-      key: "tutoring" as const,
-      label: t.nav.tutoring,
-      icon: siteNavIcons.tutoring,
-    },
-  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -109,11 +179,14 @@ export function SiteHeader({ adminOffset = false }: { adminOffset?: boolean }) {
   useEffect(() => {
     function onPointerDown(event: MouseEvent) {
       if (!megaRef.current?.contains(event.target as Node)) {
-        setMegaOpen(false);
+        setMegaOpen(null);
       }
     }
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setMegaOpen(false);
+      if (event.key === "Escape") {
+        setMegaOpen(null);
+        setMenuOpen(false);
+      }
     }
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKey);
@@ -125,10 +198,17 @@ export function SiteHeader({ adminOffset = false }: { adminOffset?: boolean }) {
 
   function openBook() {
     setMenuOpen(false);
-    setMegaOpen(false);
+    setMegaOpen(null);
     setBookOpen(true);
   }
 
+  function handleMegaLink(link: MegaLink) {
+    setMegaOpen(null);
+    setMenuOpen(false);
+    if (link.preview) setStudioPreview(link.preview);
+  }
+
+  const activeGroup = groups.find((group) => group.key === megaOpen) ?? null;
   const hideBottomNav =
     menuOpen || bookOpen || drawerOpen || Boolean(studioPreview);
 
@@ -150,118 +230,156 @@ export function SiteHeader({ adminOffset = false }: { adminOffset?: boolean }) {
             className="min-w-0"
             onClick={() => {
               setMenuOpen(false);
-              setMegaOpen(false);
+              setMegaOpen(null);
             }}
           />
 
-          <nav className="hidden items-center gap-7 lg:flex">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="site-link text-[0.7rem] font-medium uppercase tracking-[0.22em] text-sand/80 transition-colors hover:text-parchment"
-              >
-                {link.label}
-              </Link>
-            ))}
-
-            <div
-              ref={megaRef}
-              className="relative"
-              onMouseEnter={openMega}
-              onMouseLeave={scheduleCloseMega}
-              onFocusCapture={openMega}
-              onBlurCapture={(event) => {
-                if (!megaRef.current?.contains(event.relatedTarget as Node)) {
-                  scheduleCloseMega();
-                }
-              }}
-            >
-              <button
-                type="button"
-                aria-expanded={megaOpen}
-                aria-haspopup="true"
-                className={cn(
-                  "inline-flex cursor-pointer items-center gap-1.5 text-[0.7rem] font-medium uppercase tracking-[0.22em] transition-colors",
-                  megaOpen
-                    ? "text-amber-bright"
-                    : "text-sand/80 hover:text-parchment",
-                )}
-              >
-                {t.nav.studio}
-                <ChevronDown
-                  className={cn(
-                    "h-3.5 w-3.5 transition-transform duration-300",
-                    megaOpen && "rotate-180",
-                  )}
-                  strokeWidth={1.6}
-                />
-              </button>
-
-              <AnimatePresence>
-                {megaOpen ? (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute left-1/2 top-full z-50 w-[min(92vw,34rem)] -translate-x-1/2 border border-line bg-ink/98 p-5 pt-8 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl before:absolute before:inset-x-0 before:-top-5 before:h-5 before:content-['']"
+          <nav
+            ref={megaRef}
+            className="relative hidden items-center gap-1 lg:flex"
+            onMouseLeave={scheduleCloseMega}
+          >
+            {groups.map((group) => {
+              const open = megaOpen === group.key;
+              return (
+                <div
+                  key={group.key}
+                  className="relative"
+                  onMouseEnter={() => openMega(group.key)}
+                  onFocusCapture={() => openMega(group.key)}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-haspopup="true"
+                    onClick={() =>
+                      setMegaOpen((current) =>
+                        current === group.key ? null : group.key,
+                      )
+                    }
+                    className={cn(
+                      "inline-flex cursor-pointer items-center gap-1.5 px-3 py-2 text-[0.7rem] font-medium uppercase tracking-[0.22em] transition-colors",
+                      open
+                        ? "text-amber-bright"
+                        : "text-sand/80 hover:text-parchment",
+                    )}
                   >
-                    <p className="text-[0.6rem] uppercase tracking-[0.22em] text-amber">
-                      {t.nav.studio}
-                    </p>
-                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {group.label}
+                    <ChevronDown
+                      className={cn(
+                        "h-3.5 w-3.5 transition-transform duration-300",
+                        open && "rotate-180",
+                      )}
+                      strokeWidth={1.6}
+                    />
+                  </button>
+                </div>
+              );
+            })}
+
+            <AnimatePresence>
+              {activeGroup ? (
+                <motion.div
+                  key={activeGroup.key}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  onMouseEnter={() => openMega(activeGroup.key)}
+                  className="absolute left-1/2 top-full z-50 w-[min(92vw,46rem)] -translate-x-1/2 border border-line bg-ink/98 shadow-[0_30px_80px_rgba(0,0,0,0.5)] backdrop-blur-xl before:absolute before:inset-x-0 before:-top-5 before:h-5 before:content-['']"
+                >
+                  <div className="grid md:grid-cols-[0.9fr_1.4fr]">
+                    <div className="relative overflow-hidden border-b border-line bg-ink-soft/40 p-6 md:border-b-0 md:border-r">
+                      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(184,146,74,0.12),transparent_55%)]" />
+                      <div className="relative">
+                        {activeGroup.art}
+                        <p className="mt-5 text-[0.6rem] uppercase tracking-[0.24em] text-amber">
+                          {activeGroup.label}
+                        </p>
+                        <p className="mt-3 max-w-[16ch] font-display text-3xl leading-tight text-parchment">
+                          {activeGroup.blurb}
+                        </p>
+                        <WaveIllustration className="mt-6 h-7 w-28 text-brass/70" />
+                      </div>
+                    </div>
+
+                    <div
+                      className={cn(
+                        "grid gap-2 p-4 sm:p-5",
+                        activeGroup.links.length > 2
+                          ? "sm:grid-cols-2"
+                          : "sm:grid-cols-1",
+                      )}
+                    >
+                      {activeGroup.links.map((link) => {
+                        const Icon = link.icon;
+                        const cardClass =
+                          "group flex h-full cursor-pointer gap-3 border border-line/80 bg-ink-soft/30 p-4 text-left transition duration-300 hover:border-amber/40 hover:bg-amber/[0.04]";
+
+                        const body = (
+                          <>
+                            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-amber/30 bg-amber/10 text-amber-bright transition group-hover:border-amber/55">
+                              <Icon className="h-4 w-4" strokeWidth={1.6} />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block font-display text-xl text-parchment transition group-hover:text-amber-bright">
+                                {link.label}
+                              </span>
+                              <span className="mt-1.5 block text-sm leading-relaxed text-smoke">
+                                {link.blurb}
+                              </span>
+                            </span>
+                          </>
+                        );
+
+                        if (link.href) {
+                          return (
+                            <Link
+                              key={link.label}
+                              href={link.href}
+                              onClick={() => handleMegaLink(link)}
+                              className={cardClass}
+                            >
+                              {body}
+                            </Link>
+                          );
+                        }
+
+                        return (
+                          <button
+                            key={link.label}
+                            type="button"
+                            onClick={() => handleMegaLink(link)}
+                            className={cardClass}
+                          >
+                            {body}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {activeGroup.key === "studio" ? (
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4">
+                      <p className="text-[0.62rem] uppercase tracking-[0.2em] text-smoke">
+                        {t.nav.bookSession}
+                      </p>
                       <button
                         type="button"
-                        onClick={() => {
-                          setMegaOpen(false);
-                          setStudioPreview("announcements");
-                        }}
-                        className="group cursor-pointer border border-line bg-ink-soft/50 p-4 text-left transition hover:border-amber/40"
+                        onClick={openBook}
+                        className="inline-flex cursor-pointer items-center gap-2 border border-amber/40 px-4 py-2.5 text-[0.65rem] uppercase tracking-[0.18em] text-amber-bright transition hover:bg-amber/10"
                       >
-                        <Megaphone
-                          className="h-4 w-4 text-amber"
+                        <CalendarHeart
+                          className="h-3.5 w-3.5"
                           strokeWidth={1.6}
                         />
-                        <p className="mt-3 font-display text-xl text-parchment group-hover:text-amber-bright">
-                          {t.nav.announcements}
-                        </p>
-                        <p className="mt-2 text-sm leading-relaxed text-smoke">
-                          {t.pages.announcements.description}
-                        </p>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMegaOpen(false);
-                          setStudioPreview("tutoring");
-                        }}
-                        className="group cursor-pointer border border-line bg-ink-soft/50 p-4 text-left transition hover:border-amber/40"
-                      >
-                        <Sparkles
-                          className="h-4 w-4 text-amber"
-                          strokeWidth={1.6}
-                        />
-                        <p className="mt-3 font-display text-xl text-parchment group-hover:text-amber-bright">
-                          {t.nav.tutoring}
-                        </p>
-                        <p className="mt-2 text-sm leading-relaxed text-smoke">
-                          {t.pages.tutoring.description}
-                        </p>
+                        {t.nav.book}
                       </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={openBook}
-                      className="mt-4 inline-flex cursor-pointer items-center gap-2 border border-amber/40 px-4 py-2.5 text-[0.65rem] uppercase tracking-[0.18em] text-amber-bright transition hover:bg-amber/10"
-                    >
-                      <CalendarHeart className="h-3.5 w-3.5" strokeWidth={1.6} />
-                      {t.nav.bookSession}
-                    </button>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-            </div>
+                  ) : null}
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
           </nav>
 
           <div className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2 sm:gap-3">
@@ -279,7 +397,7 @@ export function SiteHeader({ adminOffset = false }: { adminOffset?: boolean }) {
               type="button"
               onClick={() => {
                 setMenuOpen(false);
-                setMegaOpen(false);
+                setMegaOpen(null);
                 openDrawer();
               }}
               className="hidden cursor-pointer items-center gap-1.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-sand/90 transition hover:text-parchment md:inline-flex"
@@ -348,67 +466,115 @@ export function SiteHeader({ adminOffset = false }: { adminOffset?: boolean }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <nav className="flex min-h-full flex-col gap-2 px-4 pb-28 min-[360px]:px-6">
-              <div className="mb-4">
+            <nav className="flex min-h-full flex-col gap-3 px-4 pb-28 min-[360px]:px-6">
+              <div className="mb-2">
                 <LanguageSwitcher />
               </div>
-              {mobileLinks.map((link, index) => {
-                const Icon = link.icon;
+
+              {groups.map((group, groupIndex) => {
+                const open = mobileSection === group.key;
                 return (
                   <motion.div
-                    key={link.href}
+                    key={group.key}
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.05 * index }}
+                    transition={{ delay: 0.04 * groupIndex }}
+                    className="border border-line/80 bg-ink-soft/20"
                   >
-                    <Link
-                      href={link.href}
-                      onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-3 border-b border-line py-3.5 font-display text-2xl text-parchment min-[360px]:py-4 min-[360px]:text-3xl"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMobileSection((current) =>
+                          current === group.key ? null : group.key,
+                        )
+                      }
+                      className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left"
                     >
-                      <Icon
-                        className="h-5 w-5 shrink-0 text-amber"
-                        strokeWidth={1.5}
+                      <span>
+                        <span className="block text-[0.6rem] uppercase tracking-[0.22em] text-amber">
+                          {group.label}
+                        </span>
+                        <span className="mt-1 block font-display text-2xl text-parchment">
+                          {group.blurb}
+                        </span>
+                      </span>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 shrink-0 text-sand transition-transform duration-300",
+                          open && "rotate-180 text-amber-bright",
+                        )}
+                        strokeWidth={1.6}
                       />
-                      {link.label}
-                    </Link>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {open ? (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden border-t border-line"
+                        >
+                          <div className="space-y-1 p-2">
+                            {group.links.map((link) => {
+                              const Icon = link.icon;
+                              const row = (
+                                <>
+                                  <span className="inline-flex h-10 w-10 items-center justify-center border border-amber/30 bg-amber/10 text-amber-bright">
+                                    <Icon className="h-4 w-4" strokeWidth={1.6} />
+                                  </span>
+                                  <span className="min-w-0">
+                                    <span className="block font-display text-xl text-parchment">
+                                      {link.label}
+                                    </span>
+                                    <span className="mt-0.5 block text-sm text-smoke">
+                                      {link.blurb}
+                                    </span>
+                                  </span>
+                                </>
+                              );
+
+                              if (link.href) {
+                                return (
+                                  <Link
+                                    key={link.label}
+                                    href={link.href}
+                                    onClick={() => handleMegaLink(link)}
+                                    className="flex items-center gap-3 px-3 py-3 transition hover:bg-amber/5"
+                                  >
+                                    {row}
+                                  </Link>
+                                );
+                              }
+
+                              return (
+                                <button
+                                  key={link.label}
+                                  type="button"
+                                  onClick={() => handleMegaLink(link)}
+                                  className="flex w-full cursor-pointer items-center gap-3 px-3 py-3 text-left transition hover:bg-amber/5"
+                                >
+                                  {row}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </motion.div>
+                      ) : null}
+                    </AnimatePresence>
                   </motion.div>
                 );
               })}
 
-              <p className="mt-6 text-[0.65rem] uppercase tracking-[0.22em] text-amber">
-                {t.nav.studio}
-              </p>
-              {mobileStudio.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <motion.div
-                    key={item.key}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.05 * (mobileLinks.length + index) }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMenuOpen(false);
-                        setStudioPreview(item.key);
-                      }}
-                      className="flex w-full cursor-pointer items-center gap-3 border-b border-line py-3.5 text-left font-display text-2xl text-parchment min-[360px]:py-4 min-[360px]:text-3xl"
-                    >
-                      <Icon
-                        className="h-5 w-5 shrink-0 text-amber"
-                        strokeWidth={1.5}
-                      />
-                      {item.label}
-                    </button>
-                  </motion.div>
-                );
-              })}
+              <div className="mt-2 flex justify-center opacity-70">
+                <BookIllustration className="h-12 w-12" />
+              </div>
+
               <button
                 type="button"
                 onClick={openBook}
-                className="mt-6 inline-flex w-fit cursor-pointer border border-amber/40 px-5 py-3 text-[0.65rem] uppercase tracking-[0.2em] text-amber-bright"
+                className="mt-2 inline-flex w-fit cursor-pointer border border-amber/40 px-5 py-3 text-[0.65rem] uppercase tracking-[0.2em] text-amber-bright"
               >
                 {t.nav.bookSession}
               </button>
