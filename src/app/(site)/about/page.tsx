@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AboutPortraitSlider } from "@/components/about-portrait-slider";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { socialLinks, studioMedia } from "@/lib/media";
@@ -134,19 +135,7 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="relative min-h-[420px] overflow-hidden border border-line">
-            <Image
-              src={studioMedia.gallery[2] ?? studioMedia.drums}
-              alt="Isaac Odiana — artist portrait"
-              fill
-              className="object-cover object-center"
-              sizes="(max-width: 768px) 100vw, 40vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
-            <p className="absolute bottom-6 left-6 right-6 font-display text-2xl text-parchment">
-              Jazz · Afro · Gospel · Paris
-            </p>
-          </div>
+          <AboutPortraitSlider />
         </Reveal>
       </section>
 

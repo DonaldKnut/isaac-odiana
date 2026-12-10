@@ -30,14 +30,14 @@ function pad(n: number) {
 
 function Digit({ value, label }: { value: string; label: string }) {
   return (
-    <div className="flex min-w-[4.5rem] flex-col items-center sm:min-w-[5.25rem] md:min-w-[6rem]">
+    <div className="flex min-w-0 flex-1 flex-col items-center sm:min-w-[4.5rem] sm:flex-none md:min-w-[5.5rem]">
       <span
-        className="font-display text-[clamp(2.75rem,8vw,5.5rem)] leading-none tracking-tight text-parchment tabular-nums"
+        className="font-display text-[clamp(1.65rem,7.2vw,5rem)] leading-none tracking-tight text-parchment tabular-nums"
         style={{ fontVariantNumeric: "tabular-nums" }}
       >
         {value}
       </span>
-      <span className="mt-3 text-[0.62rem] uppercase tracking-[0.32em] text-amber">
+      <span className="mt-1.5 text-[0.5rem] uppercase tracking-[0.18em] text-amber min-[380px]:mt-2 min-[380px]:text-[0.55rem] min-[380px]:tracking-[0.24em] sm:mt-3 sm:text-[0.62rem] sm:tracking-[0.32em]">
         {label}
       </span>
     </div>
@@ -48,7 +48,7 @@ function Separator() {
   return (
     <span
       aria-hidden
-      className="mb-7 self-center font-display text-3xl text-brass/55 md:mb-8 md:text-4xl"
+      className="mb-4 shrink-0 self-center font-display text-xl text-brass/55 min-[380px]:text-2xl sm:mb-6 sm:text-3xl md:mb-8 md:text-4xl"
     >
       :
     </span>
@@ -75,13 +75,28 @@ export function MixtapeCountdown({
 
   const labels =
     locale === "fr"
-      ? { days: "Jours", hours: "Heures", minutes: "Minutes", seconds: "Secondes", live: "Disponible maintenant" }
-      : { days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds", live: "Out now" };
+      ? {
+          days: "Jours",
+          hours: "Heures",
+          minutes: "Min",
+          seconds: "Sec",
+          live: "Disponible maintenant",
+        }
+      : {
+          days: "Days",
+          hours: "Hours",
+          minutes: "Min",
+          seconds: "Sec",
+          live: "Out now",
+        };
 
   if (!parts) {
     return (
       <div
-        className={cn("h-[6.5rem] w-full max-w-xl animate-pulse bg-parchment/5", className)}
+        className={cn(
+          "h-[4.75rem] w-full max-w-xl animate-pulse bg-parchment/5 sm:h-[6.5rem]",
+          className,
+        )}
         aria-hidden
       />
     );
@@ -91,7 +106,7 @@ export function MixtapeCountdown({
     return (
       <p
         className={cn(
-          "font-display text-3xl tracking-tight text-amber-bright md:text-4xl",
+          "font-display text-2xl tracking-tight text-amber-bright sm:text-3xl md:text-4xl",
           className,
         )}
       >
@@ -102,7 +117,10 @@ export function MixtapeCountdown({
 
   return (
     <div
-      className={cn("flex items-end gap-3 sm:gap-4 md:gap-5", className)}
+      className={cn(
+        "flex w-full max-w-xl items-end justify-between gap-1 min-[380px]:gap-2 sm:gap-4 md:gap-5",
+        className,
+      )}
       role="timer"
       aria-live="polite"
       aria-label={`${parts.days} ${labels.days}, ${parts.hours} ${labels.hours}, ${parts.minutes} ${labels.minutes}, ${parts.seconds} ${labels.seconds}`}

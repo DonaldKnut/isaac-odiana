@@ -142,7 +142,7 @@ export function AnnouncementCallout({
           }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-[5.75rem] right-3 z-[95] overflow-hidden border border-amber/35 bg-ink/95 shadow-[0_20px_50px_rgba(0,0,0,0.4)] backdrop-blur-md md:bottom-6 md:right-6"
+          className="fixed bottom-[5.75rem] left-3 z-[95] overflow-hidden border border-amber/35 bg-ink/95 shadow-[0_20px_50px_rgba(0,0,0,0.4)] backdrop-blur-md md:bottom-6 md:left-6"
         >
           {expanded ? (
             <div className="w-[min(92vw,22rem)]">
