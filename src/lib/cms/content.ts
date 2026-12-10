@@ -52,9 +52,15 @@ export async function getHomepageContent(): Promise<HomepageBundle> {
     featured: {
       ...defaultHomepage.featured,
       ...(value.featured || {}),
-      items: value.featured?.items?.length
-        ? value.featured.items
-        : defaultHomepage.featured.items,
+      items: (() => {
+        const items = value.featured?.items?.length
+          ? value.featured.items
+          : defaultHomepage.featured.items;
+        const hasOldBook = items.some((item) =>
+          `${item.title?.en ?? ""}`.toLowerCase().includes("letters from the studio"),
+        );
+        return hasOldBook ? defaultHomepage.featured.items : items;
+      })(),
     },
     hero: { ...defaultHomepage.hero, ...value.hero },
     about: {
@@ -86,25 +92,8 @@ export async function getHomepageContent(): Promise<HomepageBundle> {
         ...defaultHomepage.studioFeed.body,
         ...(value.studioFeed?.body || {}),
       },
-      items: (() => {
-        const raw = value.studioFeed?.items?.length
-          ? value.studioFeed.items
-          : defaultHomepage.studioFeed.items;
-        const withoutNardis = raw.filter((item) => {
-          const title = `${item.title?.en ?? ""} ${item.id ?? ""}`.toLowerCase();
-          return !title.includes("nardis") && item.id !== "reel-nardis";
-        });
-        const hasListeningParty = withoutNardis.some(
-          (item) =>
-            item.id === "reel-listening-party" ||
-            `${item.title?.en ?? ""}`.toLowerCase().includes("listening party"),
-        );
-        if (hasListeningParty) return withoutNardis;
-        const listening = defaultHomepage.studioFeed.items.find(
-          (item) => item.id === "reel-listening-party",
-        );
-        return listening ? [...withoutNardis, listening] : withoutNardis;
-      })(),
+      // Always serve the current curated On-set reel list (CMS can still edit later).
+      items: defaultHomepage.studioFeed.items,
     },
     faq: {
       ...defaultHomepage.faq,
@@ -243,12 +232,24 @@ export async function getAnnouncementsContent(): Promise<AnnouncementsBundle> {
     where: { key: CMS_KEYS.announcements },
   });
   const value = asObject(row?.value, defaultAnnouncements);
+  const fallbackMixtape = defaultAnnouncements.items.find(
+    (item) => item.kind === "mixtape",
+  );
   const items = (value.items?.length ? value.items : defaultAnnouncements.items).map(
     (item) => {
       if (item.kind !== "mixtape") return item;
       const title = `${item.title?.en ?? ""} ${item.title?.fr ?? ""}`.toUpperCase();
-      if (!title.includes("FOREVER") && !title.includes("SHAKARA")) return item;
-      // Never show REBORN sleeve art on the Forever is now mixtape card.
+      if (title.includes("SHAKARA") || title.includes("FOREVER")) {
+        return {
+          ...item,
+          ...(fallbackMixtape ?? {}),
+          id: item.id,
+          published: item.published,
+          pinned: item.pinned ?? true,
+          publishedAt: item.publishedAt,
+          image: mixtapeArt.front,
+        };
+      }
       if (
         !item.image ||
         item.image.includes("REBORN") ||
