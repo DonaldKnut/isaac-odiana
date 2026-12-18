@@ -48,7 +48,7 @@ export function AnnouncementCallout({
 }) {
   const pathname = usePathname();
   const t = useLocalized();
-  const { t: ui } = useLocale();
+  const { t: ui, locale } = useLocale();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -123,6 +123,15 @@ export function AnnouncementCallout({
     releaseSitePromo("announcement");
   }
 
+  useEffect(() => {
+    if (!open || !expanded) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismiss();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   if (!active || !open || suppressed) return null;
 
   const primaryHref = announcementHref(active);
@@ -158,10 +167,10 @@ export function AnnouncementCallout({
                 <button
                   type="button"
                   onClick={dismiss}
-                  className="absolute right-2 top-2 cursor-pointer border border-line/70 bg-ink/70 p-1 text-smoke hover:text-parchment"
+                  className="absolute right-2 top-2 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line/70 bg-ink/80 text-parchment backdrop-blur-sm transition hover:bg-ink"
                   aria-label={ui.close}
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
               <div className="p-4">
@@ -190,6 +199,13 @@ export function AnnouncementCallout({
                       {ui.pages.announcements.viewAll}
                     </Link>
                   ) : null}
+                  <button
+                    type="button"
+                    onClick={dismiss}
+                    className="ml-auto inline-flex cursor-pointer px-2 py-2 text-[0.62rem] uppercase tracking-[0.16em] text-smoke transition hover:text-parchment"
+                  >
+                    {locale === "fr" ? "Passer" : "Skip"}
+                  </button>
                 </div>
               </div>
             </div>

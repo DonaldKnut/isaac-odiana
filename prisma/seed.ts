@@ -1,9 +1,11 @@
 import { PrismaClient, ProductType } from "@prisma/client";
+import {
+  PLACEHOLDER_BOOK_SLUGS as DEFAULT_BOOK_SLUGS,
+  queenTranscription,
+} from "../src/lib/catalogue-defaults";
 import { addDays, atHour } from "../src/lib/date";
 
 const prisma = new PrismaClient();
-
-const DEFAULT_BOOK_SLUGS = ["letters-from-the-studio", "night-rehearsals"];
 
 async function main() {
   // Remove old placeholder books only — keep real catalogue entries.
@@ -16,46 +18,11 @@ async function main() {
     where: { slug: { in: DEFAULT_BOOK_SLUGS } },
   });
 
-  const queenPdf =
-    "private:another-one-bites-the-dust-queen-drum-transcription.pdf";
-  const queenCover =
-    "https://res.cloudinary.com/ddgzzjp4x/image/upload/v1796919639/Another_One_Bites_the_Dust_Isaac_Odiana_qqwfpr.png";
-
+  const { slug: queenSlug, ...queenData } = queenTranscription;
   await prisma.product.upsert({
-    where: { slug: "another-one-bites-the-dust-queen-drum-transcription" },
-    update: {
-      title: "Another One Bites the Dust — Queen Drum Transcription",
-      titleFr: "Another One Bites the Dust — Transcription batterie (Queen)",
-      description:
-        "Note-for-note drum transcription of Queen's Another One Bites the Dust. Digital PDF — purchase unlocks your private download. No free preview.",
-      descriptionFr:
-        "Transcription batterie note à note de Another One Bites the Dust (Queen). PDF numérique — l’achat débloque le téléchargement privé. Pas d’aperçu gratuit.",
-      type: ProductType.BOOK_DIGITAL,
-      priceCents: 1400,
-      currency: "EUR",
-      coverUrl: queenCover,
-      images: [queenCover],
-      stock: null,
-      digitalUrl: queenPdf,
-      published: true,
-    },
-    create: {
-      slug: "another-one-bites-the-dust-queen-drum-transcription",
-      title: "Another One Bites the Dust — Queen Drum Transcription",
-      titleFr: "Another One Bites the Dust — Transcription batterie (Queen)",
-      description:
-        "Note-for-note drum transcription of Queen's Another One Bites the Dust. Digital PDF — purchase unlocks your private download. No free preview.",
-      descriptionFr:
-        "Transcription batterie note à note de Another One Bites the Dust (Queen). PDF numérique — l’achat débloque le téléchargement privé. Pas d’aperçu gratuit.",
-      type: ProductType.BOOK_DIGITAL,
-      priceCents: 1400,
-      currency: "EUR",
-      coverUrl: queenCover,
-      images: [queenCover],
-      stock: null,
-      digitalUrl: queenPdf,
-      published: true,
-    },
+    where: { slug: queenSlug },
+    update: queenData,
+    create: queenTranscription,
   });
 
   const products = [

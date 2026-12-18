@@ -12,16 +12,18 @@ import { emailSchema, firstZodError, nameSchema } from "@/lib/validation";
 export function BuyNowButton({
   productId,
   disabled,
+  defaultOpen = false,
 }: {
   productId: string;
   disabled?: boolean;
+  defaultOpen?: boolean;
 }) {
   const toast = useToast();
   const { t, locale } = useLocale();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
 
   async function pay() {
     const parsed = z

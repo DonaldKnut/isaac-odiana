@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Figtree } from "next/font/google";
+import { Figtree, Sora } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { LocaleProvider } from "@/components/locale-provider";
 import { PwaRegister } from "@/components/pwa-register";
@@ -19,10 +19,10 @@ import {
 } from "@/lib/structured-data";
 import "./globals.css";
 
-const display = Bodoni_Moda({
+const display = Sora({
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const body = Figtree({

@@ -98,26 +98,32 @@ export function ProductDetailModal({
             ) : null}
           </div>
 
-          <div className="mt-10 flex flex-col gap-4">
-            <div className="flex flex-wrap items-center gap-4">
-              <AddToCartButton
-                productId={product.id}
-                slug={product.slug}
-                title={title}
-                priceCents={product.priceCents}
-                currency={product.currency}
-                coverUrl={product.coverUrl}
-              />
-              <button
-                type="button"
-                onClick={onClose}
-                className="cursor-pointer text-[0.65rem] uppercase tracking-[0.2em] text-smoke transition hover:text-parchment"
-              >
-                {t.keepBrowsing}
-              </button>
+          {product.type === "BOOK_DIGITAL" ? (
+            <div className="mt-10">
+              <BuyNowButton key={product.id} productId={product.id} defaultOpen />
             </div>
-            <BuyNowButton productId={product.id} />
-          </div>
+          ) : (
+            <div className="mt-10 flex flex-col gap-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <AddToCartButton
+                  productId={product.id}
+                  slug={product.slug}
+                  title={title}
+                  priceCents={product.priceCents}
+                  currency={product.currency}
+                  coverUrl={product.coverUrl}
+                />
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="cursor-pointer text-[0.65rem] uppercase tracking-[0.2em] text-smoke transition hover:text-parchment"
+                >
+                  {t.keepBrowsing}
+                </button>
+              </div>
+              <BuyNowButton productId={product.id} />
+            </div>
+          )}
         </motion.div>
       </div>
     </ModalShell>

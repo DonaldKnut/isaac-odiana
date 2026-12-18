@@ -7,7 +7,9 @@ export const brandMonogram =
 export const socialLinks = {
   instagram: "https://www.instagram.com/isaac_odiana/",
   youtube: "https://www.youtube.com/@isaac_odiana",
-  spotify: "https://open.spotify.com/artist/7I7TclgEAZ76OSnj9todhF",
+  spotify: "https://open.spotify.com/artist/48J6YUoJvlJnw2idOlcvda",
+  shakaraDonEnd: "https://snd.click/pkcz",
+  classicReel: "https://www.instagram.com/reel/DdV9h2AIQyC/",
   agendjazz: "https://agendjazz.fr/concerts-artiste/isaac-odiana/",
   jazzucrist: "https://www.jazzucrist.com/artist/isaac-odiana",
   lylo: "https://lylo.fr/artiste/isaac-odiana-batterie",

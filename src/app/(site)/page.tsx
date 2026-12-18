@@ -6,6 +6,7 @@ import { HomeHero } from "@/components/home-hero";
 import { HomeStudioFeed } from "@/components/home-studio-feed";
 import { HomeWorld } from "@/components/home-world";
 import { JsonLd } from "@/components/json-ld";
+import { HomePromos } from "@/components/spotify-promo";
 import {
   ensureCmsDefaults,
   getHomepageContent,
@@ -43,6 +44,7 @@ export default async function HomePage() {
       <HomeAbout content={homepage.about} />
       <HomeWorld content={homepage.world} />
       <HomeFaq content={homepage.faq} />
+      <HomePromos />
     </>
   );
 }

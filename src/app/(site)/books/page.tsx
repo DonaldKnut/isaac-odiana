@@ -1,7 +1,9 @@
 import { ProductType } from "@prisma/client";
 import { PageHero } from "@/components/page-hero";
 import { ProductCatalogue } from "@/components/product-catalogue";
+import { ensureBookCatalogue } from "@/lib/catalogue-defaults";
 import { studioMedia } from "@/lib/media";
+import { prisma } from "@/lib/prisma";
 import { getPublishedProductCards } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 
@@ -20,6 +22,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function BooksPage() {
+  await ensureBookCatalogue(prisma);
   const books = await getPublishedProductCards([
     ProductType.BOOK_PHYSICAL,
     ProductType.BOOK_DIGITAL,

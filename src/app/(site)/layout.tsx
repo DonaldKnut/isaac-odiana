@@ -6,6 +6,7 @@ import { CartProvider } from "@/components/cart-provider";
 import { NewsletterPopup } from "@/components/newsletter-popup";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SpotifyFloat } from "@/components/spotify-promo";
 import { WhatsappChat } from "@/components/whatsapp-chat";
 import { getAdminSession } from "@/lib/admin-auth";
 import {
@@ -57,6 +58,7 @@ export default async function SiteLayout({
           {children}
         </main>
         <SiteFooter settings={settings} />
+        <SpotifyFloat />
         <WhatsappChat settings={settings} />
         <AnnouncementCallout items={announcements.items} />
         <NewsletterPopup />

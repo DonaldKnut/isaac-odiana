@@ -83,7 +83,10 @@ export function MixtapeCoverSlider({
             key={cover.id}
             type="button"
             aria-label={locale === "fr" ? cover.fr : cover.en}
-            onClick={() => setIndex(coverIndex)}
+            onClick={(event) => {
+              event.stopPropagation();
+              setIndex(coverIndex);
+            }}
             className={cn(
               "h-1.5 w-1.5 rounded-full transition",
               coverIndex === index ? "bg-amber-bright" : "bg-parchment/40",

@@ -1,6 +1,6 @@
 "use client";
 
-export type SitePromoId = "announcement" | "newsletter";
+export type SitePromoId = "announcement" | "newsletter" | "home-promo";
 
 type Listener = () => void;
 

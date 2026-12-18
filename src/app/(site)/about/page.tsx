@@ -184,7 +184,7 @@ export default function AboutPage() {
               <p className="text-[0.65rem] uppercase tracking-[0.28em] text-brass">
                 {item.label}
               </p>
-              <p className="mt-3 font-display text-xl text-parchment">
+              <p className="mt-3 font-sans text-lg font-medium leading-snug text-parchment">
                 {item.en}
               </p>
               <p lang="fr" className="mt-2 text-sm leading-relaxed text-smoke">

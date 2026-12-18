@@ -78,16 +78,24 @@ function AnnouncementCardShell({
 
   return (
     <>
-      <button
-        type="button"
+      <div
+        role="button"
+        tabIndex={0}
         onClick={() => setOpen(true)}
+        onKeyDown={(event) => {
+          if (event.target !== event.currentTarget) return;
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setOpen(true);
+          }
+        }}
         className={cn(
-          "group w-full cursor-pointer text-left transition",
+          "group w-full cursor-pointer text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber",
           className,
         )}
       >
         {children}
-      </button>
+      </div>
       <StudioPreviewModal
         open={open}
         onClose={() => setOpen(false)}
